@@ -79,6 +79,7 @@ def _row_feature_matrix(
     down: list[str],
     gene_abs_mean: np.ndarray,
     gene_de_freq: np.ndarray,
+    control_target: dict[str, np.ndarray] | None = None,
 ) -> np.ndarray:
     n_genes = len(prepared.target_genes)
     gene_index = {g: i for i, g in enumerate(prepared.target_genes)}
@@ -90,7 +91,11 @@ def _row_feature_matrix(
     n_down = len(down_idx)
     x[:, 7] = float(n_up)
     x[:, 8] = float(n_down)
-    x[:, 9] = prepared.control_target[row.cell_type]
+    x[:, 9] = (
+        control_target[row.cell_type]
+        if control_target is not None
+        else prepared.control_target[row.cell_type]
+    )
     x[:, 10] = (x[:, 9] > 0).astype(float)
     x[:, 11] = gene_abs_mean
     x[:, 12] = gene_de_freq
@@ -115,12 +120,13 @@ def build_features(
     prepared: PreparedData,
     rows: list[PilotRow],
     results: list[Stage1Result],
+    control_target: dict[str, np.ndarray] | None = None,
 ) -> list[RowFeatures]:
     known_index = {g: i for i, g in enumerate([*prepared.vocab_genes, *prepared.target_genes])}
     by_id = {r.row_id: r for r in results}
     train_rows = [r for r in rows if r.split == "train"]
-    if len(train_rows) != config.N_TRAIN_PILOT:
-        raise ValueError(f"expected {config.N_TRAIN_PILOT} pilot train rows, got {len(train_rows)}")
+    if not train_rows:
+        raise ValueError("decoder needs at least one train row")
 
     obs = prepared.obs
     all_train_mask = (obs["split"] == "train").to_numpy() & ~obs["control"].astype(bool).to_numpy()
@@ -149,7 +155,9 @@ def build_features(
             prior = mean_prior
             gene_abs = abs_sums / n_all_train
             gene_de = de_sums / n_all_train
-        x = _row_feature_matrix(prepared, row, up, down, gene_abs, gene_de)
+        x = _row_feature_matrix(
+            prepared, row, up, down, gene_abs, gene_de, control_target=control_target
+        )
         out.append(
             RowFeatures(
                 row_id=row.row_id,

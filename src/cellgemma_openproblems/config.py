@@ -16,6 +16,7 @@ REPORT_DIR = Path(os.environ.get("CELLGEMMA_REPORTS", REPO_ROOT / "reports"))
 DE_TRAIN_PATH = DATA_DIR / "de_train.h5ad"
 DE_TEST_PATH = DATA_DIR / "de_test.h5ad"
 PSEUDOBULK_PATH = DATA_DIR / "pseudobulk.h5ad"
+SC_COUNTS_PATH = DATA_DIR / "sc_counts_reannotated_with_counts.h5ad"
 ID_MAP_PATH = DATA_DIR / "id_map.csv"
 CONTROLS_SAMPLE_PATH = CELLGEMMA_WEIGHTS / "controls_sample.json"
 
@@ -28,6 +29,7 @@ LOGFC_LAYER = "logFC"
 TARGET_GENE_COUNT = 5317
 
 CELL_TYPE_MAP: dict[str, str] = {
+    "T cells": "T cells",
     "T cells CD4+": "T cells",
     "T cells CD8+": "T cells",
     "T regulatory cells": "T cells",
@@ -46,6 +48,13 @@ N_PUBLIC_PILOT = 10
 N_PER_CELL_TYPE_TRAIN = 5
 N_PER_CELL_TYPE_PUBLIC = 5
 
+BRIDGE_SEED = SEED + 1
+BRIDGE_VARIANTS: tuple[str, ...] = ("A", "B", "C")
+BRIDGE_N_TRAIN_PER_CELL = 2
+BRIDGE_N_PUBLIC_PER_CELL = 3
+BRIDGE_REPS = 3
+BRIDGE_AVERAGE_CELLS = 100
+
 TOP_K_SOURCE_GENES = 1000
 MAX_NEW_TOKENS = 128
 TEMPERATURE = 0.7
@@ -55,3 +64,4 @@ STOP = ("<turn|>", "<eos>")
 
 PREPARED_DIR = ARTIFACT_DIR / "prepared"
 PILOT_DIR = ARTIFACT_DIR / "pilot"
+BRIDGE_DIR = ARTIFACT_DIR / "bridge"

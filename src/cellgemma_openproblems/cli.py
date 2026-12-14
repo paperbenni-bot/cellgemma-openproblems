@@ -8,6 +8,19 @@ import shutil
 
 from cellgemma_openproblems import config
 from cellgemma_openproblems.bootstrap import run_bootstrap
+from cellgemma_openproblems.bridge import (
+    build_bridge_prompts,
+    build_controls,
+    controls_summary,
+    load_bridge_cache,
+    load_controls,
+    read_bridge_rows,
+    run_bridge_generation,
+    select_bridge_rows,
+    write_bridge_rows,
+)
+from cellgemma_openproblems.bridge_decoder import run_bridge_decoder
+from cellgemma_openproblems.bridge_signal import score_bridge
 from cellgemma_openproblems.data import PreparedData, load_prepared, prepare_all
 from cellgemma_openproblems.decoder import run_decoder
 from cellgemma_openproblems.pilot import (
@@ -128,6 +141,131 @@ def _cost(_: argparse.Namespace) -> None:
     print(json.dumps(payload, indent=2))
 
 
+def _bridge_prepare(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    controls = build_controls(prepared)
+    rows = select_bridge_rows(prepared.obs, prepared.dose_map)
+    write_bridge_rows(rows)
+    build_bridge_prompts(prepared, controls, rows)
+    print(f"built controls for variants {list(config.BRIDGE_VARIANTS)}")
+    print(json.dumps(controls_summary(controls), indent=2))
+    print(f"selected {len(rows)} bridge rows -> {config.BRIDGE_DIR / 'bridge_rows.csv'}")
+
+
+def _bridge_generate(args: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    controls = load_controls()
+    rows = read_bridge_rows()
+    results = run_bridge_generation(
+        prepared,
+        rows,
+        controls,
+        reps=args.reps,
+        variants=tuple(args.variants),
+        max_tokens=args.max_tokens,
+        limit=args.limit,
+    )
+    print(f"bridge responses: {len(results)}")
+    if results:
+        print(
+            f"mean latency {sum(r.latency_s for r in results) / len(results):.1f}s, "
+            f"mean completion {sum(r.completion_tokens for r in results) / len(results):.1f}"
+        )
+
+
+def _bridge_score(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    rows = read_bridge_rows()
+    results = list(load_bridge_cache().values())
+    if not results:
+        raise SystemExit("no bridge responses; run bridge-generate first")
+    summary = score_bridge(prepared, rows, results)
+    print(f"best variant: {summary['best_variant']}")
+    print(json.dumps(summary["criteria_signal"], indent=2))
+
+
+def _bridge_decoder(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    rows = read_bridge_rows()
+    results = list(load_bridge_cache().values())
+    signal = json.loads(
+        (config.BRIDGE_DIR / "signal_metrics_compact.json").read_text(encoding="utf-8")
+    )
+    controls = load_controls()
+    summary = run_bridge_decoder(
+        prepared,
+        rows,
+        results,
+        str(signal["best_variant"]),
+        controls,
+    )
+    for name, metrics in summary["models"].items():
+        print(
+            f"{name:28s} MRRMSE={metrics['MRRMSE']:.3f} MAE={metrics['mae']:.3f} "
+            f"Pearson={metrics['pearson']:.3f} Spearman={metrics['spearman']:.3f}"
+        )
+    print(json.dumps(summary["criteria_decoder"], indent=2))
+
+
+def _bridge_finalize(_: argparse.Namespace) -> None:
+    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    signal = json.loads(
+        (config.BRIDGE_DIR / "signal_metrics_compact.json").read_text(encoding="utf-8")
+    )
+    decoder = json.loads((config.BRIDGE_DIR / "decoder_metrics.json").read_text(encoding="utf-8"))
+    best = str(signal["best_variant"])
+    criteria = {
+        "is_de_residual_sign": signal["criteria_signal"][best]["is_de_residual_sign"],
+        "topk_enrichment": signal["criteria_signal"][best]["topk_enrichment"],
+        "decoder_MRRMSE_improvement": decoder["criteria_decoder"],
+    }
+    verdict = "GO" if all(c["pass"] for c in criteria.values()) else "NO-GO"
+    payload = {
+        "verdict": verdict,
+        "best_variant": best,
+        "criteria": criteria,
+        "signal": signal,
+        "decoder": decoder,
+    }
+    (config.REPORT_DIR / "bridge_pilot_metrics.json").write_text(
+        json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+    )
+    shutil.copyfile(config.BRIDGE_DIR / "bridge_rows.csv", config.REPORT_DIR / "bridge_rows.csv")
+    shutil.copyfile(
+        config.BRIDGE_DIR / "signal_metrics_compact.json",
+        config.REPORT_DIR / "bridge_signal_metrics.json",
+    )
+    shutil.copyfile(
+        config.BRIDGE_DIR / "decoder_metrics.json",
+        config.REPORT_DIR / "bridge_decoder_metrics.json",
+    )
+    shutil.copyfile(
+        config.BRIDGE_DIR / "controls_metadata.json",
+        config.REPORT_DIR / "bridge_controls_metadata.json",
+    )
+    cache = load_bridge_cache()
+    compact = [
+        {
+            "variant": r.variant,
+            "replicate": r.replicate,
+            "row_id": r.row_id,
+            "split": r.split,
+            "cell_type": r.cell_type,
+            "sm_name": r.sm_name,
+            "prompt_tokens": r.prompt_tokens,
+            "completion_tokens": r.completion_tokens,
+            "latency_s": r.latency_s,
+            "finish_reason": r.finish_reason,
+            "response_text": r.response_text,
+        }
+        for r in sorted(cache.values(), key=lambda x: (x.variant, x.row_id, x.replicate))
+    ]
+    (config.REPORT_DIR / "bridge_stage1_responses.json").write_text(
+        json.dumps(compact, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps({"verdict": verdict, "best_variant": best, "criteria": criteria}, indent=2))
+
+
 def _bootstrap(_: argparse.Namespace) -> None:
     payload = run_bootstrap()
     print(json.dumps(payload, indent=2))
@@ -187,6 +325,23 @@ def main(argv: list[str] | None = None) -> None:
     p_decoder.set_defaults(func=_decoder)
     p_cost = sub.add_parser("cost", help="estimate full-data generation cost")
     p_cost.set_defaults(func=_cost)
+    p_bridge_prepare = sub.add_parser(
+        "bridge-prepare", help="build control variants and bridge rows"
+    )
+    p_bridge_prepare.set_defaults(func=_bridge_prepare)
+    p_bridge_generate = sub.add_parser("bridge-generate", help="run bridge Stage-1 replicates")
+    p_bridge_generate.add_argument("--reps", type=int, default=config.BRIDGE_REPS)
+    p_bridge_generate.add_argument("--variants", nargs="+", default=list(config.BRIDGE_VARIANTS))
+    p_bridge_generate.add_argument("--max-tokens", type=int, default=config.MAX_NEW_TOKENS)
+    p_bridge_generate.add_argument("--limit", type=int, default=None)
+    p_bridge_generate.set_defaults(func=_bridge_generate)
+    p_bridge_score = sub.add_parser("bridge-score", help="score bridge signal")
+    p_bridge_score.set_defaults(func=_bridge_score)
+    p_bridge_decoder = sub.add_parser("bridge-decoder", help="tiny decoder on best variant")
+    p_bridge_decoder.set_defaults(func=_bridge_decoder)
+    p_bridge_finalize = sub.add_parser("bridge-finalize", help="apply go/no-go criteria")
+    p_bridge_finalize.set_defaults(func=_bridge_finalize)
+
     p_bootstrap = sub.add_parser("bootstrap", help="row-level bootstrap confidence intervals")
     p_bootstrap.set_defaults(func=_bootstrap)
     p_publish = sub.add_parser("publish", help="copy small reports into reports/")

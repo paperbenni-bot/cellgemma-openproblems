@@ -4,9 +4,12 @@ Feasibility pilot for a custom **CellGemma Stage-2 decoder** on the
 [OpenProblems perturbation-prediction](https://openproblems.bio/) target
 `clipped_sign_log10_pval`.
 
-**Status: pilot complete. Verdict: no-go for a full 545-row run on the current
-data/prompt bridge.** See [`reports/pilot.md`](reports/pilot.md) for the full
-measurements and the recommended next step.
+**Status: two pilots complete, both NO-GO for a full 545-row run.** The first
+pilot tested the original pseudobulk bridge; the second tested matched
+single-cell controls with replicates. The bridge-fix pilot did not produce a
+stable Stage-1 signal or decoder gain. See
+[`reports/pilot.md`](reports/pilot.md) and
+[`reports/bridge_pilot.md`](reports/bridge_pilot.md).
 
 ## What this repo does
 
@@ -24,6 +27,8 @@ measurements and the recommended next step.
 - Fits a tiny ridge sanity-check decoder and compares it with the global-mean
   baseline on the same pilot rows.
 - Estimates full-data generation cost from measured latency.
+- The second pilot adds matched single-cell control variants, 3 stochastic
+  replicates per row, run-to-run variance, and a fixed-k robustness check.
 
 This is **not** a leaderboard submission. Public-test labels are used only for
 pilot evaluation; private-test labels are never loaded.
@@ -49,6 +54,22 @@ uv run ruff check && uv run ty check && uv run pytest
 Generation is cached by `row_id`; rerunning `generate` only fills missing rows.
 Use `--limit N` for a smoke test and `--max-tokens` to change the budget.
 
+## Bridge-fix pilot (second pilot)
+
+The second pilot tests matched single-cell controls (variants A/B/C) and
+sampling replicates:
+
+```bash
+uv run cellgemma-pilot bridge-prepare
+uv run cellgemma-pilot bridge-generate
+uv run cellgemma-pilot bridge-score
+uv run cellgemma-pilot bridge-decoder
+uv run cellgemma-pilot bridge-finalize
+```
+
+Results and the go/no-go decision are in
+[`reports/bridge_pilot.md`](reports/bridge_pilot.md).
+
 ## Layout
 
 ```
@@ -60,8 +81,11 @@ src/cellgemma_openproblems/
   signal.py     raw/residual sign, enrichment, coverage metrics
   decoder.py    tiny ridge decoder and evaluation
   bootstrap.py  row-level confidence intervals
+  bridge.py     control variants A/B/C, bridge rows, replicate generation
+  bridge_signal.py  replicate-aware signal and bootstrap metrics
+  bridge_decoder.py tiny decoder re-check on the best variant
   cli.py        `cellgemma-pilot` entry point
-tests/          9 unit tests; no network or large data required
+tests/          14 unit tests; no network or large data required
 reports/        committed small results (pilot rows, responses, metrics)
 artifacts/      local only (ignored): prepared arrays, full caches
 ```
@@ -72,6 +96,9 @@ artifacts/      local only (ignored): prepared arrays, full caches
   `clipped_sign_log10_pval` ∈ [-4, 4]; 298 train / 96 public_test / 8 control.
 - `de_test.h5ad`: 151 × 5,317 private_test rows (B / Myeloid).
 - `pseudobulk.h5ad`: 3,318 × 21,265 raw counts; 288 DMSO controls.
+- `sc_counts_reannotated_with_counts.h5ad`: 298,087 × 21,265 single cells;
+  raw counts are in `.raw.X` (not a `layers['counts']` entry); 28,452 DMSO
+  control cells.
 - CellGemma vocabulary: 19,720 genes; 4,995 of 5,317 target genes are present,
   322 are not.
 

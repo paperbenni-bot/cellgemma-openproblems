@@ -41,7 +41,7 @@ def _json_safe(value: Any) -> Any:
     return value
 
 
-def _target_metrics(
+def target_metrics(
     full_target: np.ndarray,
     idx: list[int],
     pred_sign: np.ndarray,
@@ -73,6 +73,12 @@ def _target_metrics(
         "topk_precision": None,
         "topk_random_precision": None,
         "topk_enrichment": None,
+        "n_sign_abs_ge_1": 0,
+        "sign_concordance_abs_ge_1": None,
+        "n_sign_abs_ge_2": 0,
+        "sign_concordance_abs_ge_2": None,
+        "n_sign_is_de": 0,
+        "sign_concordance_is_de": None,
     }
     if len(t_nz) == 0:
         return metrics
@@ -190,10 +196,8 @@ def score_row(
     prior = train_gene_prior(prepared, row) if gene_prior is None else gene_prior
     residual = target - prior
 
-    raw = _target_metrics(
-        target, idx, pred_sign, prepared.is_de[row.row_index], auroc_threshold=2.0
-    )
-    residual_metrics = _target_metrics(
+    raw = target_metrics(target, idx, pred_sign, prepared.is_de[row.row_index], auroc_threshold=2.0)
+    residual_metrics = target_metrics(
         residual, idx, pred_sign, prepared.is_de[row.row_index], auroc_threshold=1.0
     )
 

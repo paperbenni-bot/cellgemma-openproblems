@@ -9,6 +9,8 @@ for the OpenProblems perturbation-prediction target
 
 - The dataset and model weights are read-only and live outside this repo:
   - data: `/home/bioarmbox/stuff/openproblems-data/`
+  - single-cell public file: `sc_counts_reannotated_with_counts.h5ad`
+    (raw counts in `.raw.X`; `X` is already log1p-normalized)
   - CellGemma weights: `/home/bioarmbox/models/cellgemma/weights/`
 - Do **not** run the full 545-row generation without explicit approval. The
   committed deliverable is the 30-row pilot.
@@ -18,6 +20,18 @@ for the OpenProblems perturbation-prediction target
 - Use `uv` only. No pip, no conda.
 - Large files stay out of git (`data/`, `artifacts/` are ignored). Only small
   JSON/CSV summaries under `reports/` are committed.
+
+## Bridge-fix pilot
+
+The second pilot uses matched single-cell controls and replicates. Its
+pre-registered go criteria are fixed in the task and must not be moved:
+
+- `is_de` residual sign concordance >= 0.55 with bootstrap CI lower bound > 0.50;
+- top-k enrichment >= 1.5 with CI excluding 1;
+- decoder MRRMSE improvement >= 0.01 over the global-mean baseline.
+
+Do not run the full 545-row generation even if the pilot passes; stop and
+recommend the next step.
 
 ## Reproduce
 
