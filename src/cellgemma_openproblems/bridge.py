@@ -448,6 +448,7 @@ def _post_completion(
     prompt: str,
     max_tokens: int,
     seed: int,
+    extra_body: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     body = {
         "model": config.MODEL,
@@ -460,10 +461,15 @@ def _post_completion(
         "stream": False,
         "seed": seed,
     }
+    if extra_body:
+        body.update(extra_body)
     response = client.post(
         f"{config.BASE_URL}/completions",
         json=body,
-        headers={"Authorization": f"Bearer {config.API_KEY}"},
+        headers={
+            "Authorization": f"Bearer {config.API_KEY}",
+            config.BIFROST_PASSTHROUGH_HEADER: "true",
+        },
     )
     response.raise_for_status()
     payload = response.json()
@@ -479,6 +485,7 @@ def generate_bridge_one(
     replicate: int,
     prompt: str,
     max_tokens: int = config.MAX_NEW_TOKENS,
+    extra_body: dict[str, Any] | None = None,
 ) -> BridgeResult:
     seed = config.BRIDGE_SEED + row.row_index * 10 + replicate
     prompt_tokens = 0
@@ -488,7 +495,9 @@ def generate_bridge_one(
     start = time.monotonic()
     for attempt in range(3):
         try:
-            payload = _post_completion(client, prompt, max_tokens=max_tokens, seed=seed)
+            payload = _post_completion(
+                client, prompt, max_tokens=max_tokens, seed=seed, extra_body=extra_body
+            )
             choice = payload["choices"][0]
             text = str(choice.get("text", "")).strip()
             finish_reason = str(choice.get("finish_reason", ""))

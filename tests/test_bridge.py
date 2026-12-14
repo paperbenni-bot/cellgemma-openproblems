@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 import numpy as np
 import pandas as pd
 
@@ -111,3 +113,40 @@ def test_select_sc_controls_with_synthetic_anndata() -> None:
     assert len(totals) == 12
     assert set(per_type) == set(config.CELL_TYPES)
     assert all(info["n_dmso_cells"] == 3 for info in per_type.values())
+
+
+def test_passthrough_header_is_sent_with_native_fields() -> None:
+    import httpx
+
+    from cellgemma_openproblems.bridge import _post_completion
+
+    seen: dict[str, str] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(request.headers)
+        body = json.loads(request.content)
+        assert body["logit_bias"]["1"] == 10.0
+        return httpx.Response(200, json={"choices": [{"text": "+A"}]})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        payload = _post_completion(
+            client, "prompt", max_tokens=8, seed=1, extra_body={"logit_bias": {"1": 10.0}}
+        )
+    assert payload["choices"][0]["text"] == "+A"
+    assert seen[config.BIFROST_PASSTHROUGH_HEADER] == "true"
+
+
+def test_stage1_passthrough_header_is_sent() -> None:
+    import httpx
+
+    from cellgemma_openproblems.stage1 import _post_completion as stage1_post
+
+    seen: dict[str, str] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.update(request.headers)
+        return httpx.Response(200, json={"choices": [{"text": "+A"}]})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        stage1_post(client, "prompt", max_tokens=8, temperature=0.7, top_p=0.95, top_k=64)
+    assert seen[config.BIFROST_PASSTHROUGH_HEADER] == "true"

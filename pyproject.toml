@@ -14,6 +14,7 @@ dependencies = [
     "pandas>=2.2",
     "scikit-learn>=1.6",
     "scipy>=1.15",
+    "tokenizers>=0.23.3",
 ]
 
 [project.scripts]

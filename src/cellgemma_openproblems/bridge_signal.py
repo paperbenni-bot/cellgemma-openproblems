@@ -263,8 +263,10 @@ def score_bridge(
     rows: list[PilotRow],
     results: list[BridgeResult],
     output_path: Path | None = None,
+    compact_path: Path | None = None,
 ) -> dict[str, Any]:
     output_path = output_path or (config.BRIDGE_DIR / "signal_metrics.json")
+    compact_path = compact_path or (output_path.parent / "signal_metrics_compact.json")
     known_index = {g: i for i, g in enumerate([*prepared.vocab_genes, *prepared.target_genes])}
     target_index = {g: i for i, g in enumerate(prepared.target_genes)}
     by_row = {r.row_id: r for r in rows}
@@ -351,10 +353,8 @@ def score_bridge(
     output_path.write_text(json.dumps(_json_safe(summary), indent=2) + "\n", encoding="utf-8")
     compact = dict(summary)
     compact.pop("per_response", None)
-    config.BRIDGE_DIR.mkdir(parents=True, exist_ok=True)
-    (config.BRIDGE_DIR / "signal_metrics_compact.json").write_text(
-        json.dumps(_json_safe(compact), indent=2) + "\n", encoding="utf-8"
-    )
+    compact_path.parent.mkdir(parents=True, exist_ok=True)
+    compact_path.write_text(json.dumps(_json_safe(compact), indent=2) + "\n", encoding="utf-8")
     return summary
 
 

@@ -21,6 +21,15 @@ from cellgemma_openproblems.bridge import (
 )
 from cellgemma_openproblems.bridge_decoder import run_bridge_decoder
 from cellgemma_openproblems.bridge_signal import score_bridge
+from cellgemma_openproblems.constrained import (
+    build_constraints,
+    finalize_constrained,
+    load_constrained_cache,
+    load_constrained_prompts,
+    run_constrained_decoder,
+    run_constrained_generation,
+    score_constrained,
+)
 from cellgemma_openproblems.data import PreparedData, load_prepared, prepare_all
 from cellgemma_openproblems.decoder import run_decoder
 from cellgemma_openproblems.pilot import (
@@ -266,6 +275,66 @@ def _bridge_finalize(_: argparse.Namespace) -> None:
     print(json.dumps({"verdict": verdict, "best_variant": best, "criteria": criteria}, indent=2))
 
 
+def _constrained_prepare(args: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    controls = load_controls()
+    rows = read_bridge_rows()
+    load_constrained_prompts(prepared, controls, rows)
+    _, metadata = build_constraints(prepared, args.method)
+    print(json.dumps(metadata, indent=2))
+    print(f"wrote constrained prompts and constraints for method={args.method}")
+
+
+def _constrained_generate(args: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    controls = load_controls()
+    rows = read_bridge_rows()
+    results = run_constrained_generation(
+        prepared,
+        rows,
+        controls,
+        method=args.method,
+        reps=args.reps,
+        max_tokens=args.max_tokens,
+        limit=args.limit,
+    )
+    print(f"constrained responses: {len(results)}")
+    if results:
+        print(
+            f"mean latency {sum(r.latency_s for r in results) / len(results):.1f}s, "
+            f"mean completion {sum(r.completion_tokens for r in results) / len(results):.1f}"
+        )
+
+
+def _constrained_score(args: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    rows = read_bridge_rows()
+    results = list(load_constrained_cache(args.method).values())
+    if not results:
+        raise SystemExit("no constrained responses; run constrained-generate first")
+    summary = score_constrained(prepared, rows, results, method=args.method)
+    print(json.dumps(summary["fixed_criteria"], indent=2))
+
+
+def _constrained_decoder(args: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    controls = load_controls()
+    rows = read_bridge_rows()
+    results = list(load_constrained_cache(args.method).values())
+    summary = run_constrained_decoder(prepared, rows, results, controls, method=args.method)
+    for name, metrics in summary["models"].items():
+        print(
+            f"{name:28s} MRRMSE={metrics['MRRMSE']:.3f} MAE={metrics['mae']:.3f} "
+            f"Pearson={metrics['pearson']:.3f} Spearman={metrics['spearman']:.3f}"
+        )
+    print(json.dumps(summary["fixed_criteria"], indent=2))
+
+
+def _constrained_finalize(args: argparse.Namespace) -> None:
+    payload = finalize_constrained(args.method)
+    print(json.dumps({"verdict": payload["verdict"], "criteria": payload["criteria"]}, indent=2))
+
+
 def _bootstrap(_: argparse.Namespace) -> None:
     payload = run_bootstrap()
     print(json.dumps(payload, indent=2))
@@ -341,6 +410,45 @@ def main(argv: list[str] | None = None) -> None:
     p_bridge_decoder.set_defaults(func=_bridge_decoder)
     p_bridge_finalize = sub.add_parser("bridge-finalize", help="apply go/no-go criteria")
     p_bridge_finalize.set_defaults(func=_bridge_finalize)
+
+    p_constrained_prepare = sub.add_parser(
+        "constrained-prepare", help="build target-gene token bias and constrained prompts"
+    )
+    p_constrained_prepare.add_argument(
+        "--method", choices=["logit_bias", "grammar"], default="logit_bias"
+    )
+    p_constrained_prepare.set_defaults(func=_constrained_prepare)
+    p_constrained_generate = sub.add_parser(
+        "constrained-generate", help="run target-gene-constrained generation"
+    )
+    p_constrained_generate.add_argument(
+        "--method", choices=["logit_bias", "grammar"], default="logit_bias"
+    )
+    p_constrained_generate.add_argument("--reps", type=int, default=config.BRIDGE_REPS)
+    p_constrained_generate.add_argument("--max-tokens", type=int, default=config.MAX_NEW_TOKENS)
+    p_constrained_generate.add_argument("--limit", type=int, default=None)
+    p_constrained_generate.set_defaults(func=_constrained_generate)
+    p_constrained_score = sub.add_parser(
+        "constrained-score", help="score constrained signal against fixed-k criteria"
+    )
+    p_constrained_score.add_argument(
+        "--method", choices=["logit_bias", "grammar"], default="logit_bias"
+    )
+    p_constrained_score.set_defaults(func=_constrained_score)
+    p_constrained_decoder = sub.add_parser(
+        "constrained-decoder", help="tiny decoder on constrained responses"
+    )
+    p_constrained_decoder.add_argument(
+        "--method", choices=["logit_bias", "grammar"], default="logit_bias"
+    )
+    p_constrained_decoder.set_defaults(func=_constrained_decoder)
+    p_constrained_finalize = sub.add_parser(
+        "constrained-finalize", help="apply constrained go/no-go criteria"
+    )
+    p_constrained_finalize.add_argument(
+        "--method", choices=["logit_bias", "grammar"], default="logit_bias"
+    )
+    p_constrained_finalize.set_defaults(func=_constrained_finalize)
 
     p_bootstrap = sub.add_parser("bootstrap", help="row-level bootstrap confidence intervals")
     p_bootstrap.set_defaults(func=_bootstrap)

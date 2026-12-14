@@ -4,12 +4,14 @@ Feasibility pilot for a custom **CellGemma Stage-2 decoder** on the
 [OpenProblems perturbation-prediction](https://openproblems.bio/) target
 `clipped_sign_log10_pval`.
 
-**Status: two pilots complete, both NO-GO for a full 545-row run.** The first
+**Status: three pilots complete, all NO-GO for a full 545-row run.** The first
 pilot tested the original pseudobulk bridge; the second tested matched
-single-cell controls with replicates. The bridge-fix pilot did not produce a
-stable Stage-1 signal or decoder gain. See
-[`reports/pilot.md`](reports/pilot.md) and
-[`reports/bridge_pilot.md`](reports/bridge_pilot.md).
+single-cell controls with replicates; the third added Bifrost-native
+`logit_bias` constraint to the 5,317 target genes. Constrained decoding fixed
+target-panel precision but not sign accuracy or decoder performance. See
+[`reports/pilot.md`](reports/pilot.md),
+[`reports/bridge_pilot.md`](reports/bridge_pilot.md), and
+[`reports/bridge_constrained.md`](reports/bridge_constrained.md).
 
 ## What this repo does
 
@@ -29,6 +31,8 @@ stable Stage-1 signal or decoder gain. See
 - Estimates full-data generation cost from measured latency.
 - The second pilot adds matched single-cell control variants, 3 stochastic
   replicates per row, run-to-run variance, and a fixed-k robustness check.
+- The third pilot adds target-gene `logit_bias` through Bifrost's
+  `x-bf-passthrough-extra-params` header, with a 100% target-panel precision.
 
 This is **not** a leaderboard submission. Public-test labels are used only for
 pilot evaluation; private-test labels are never loaded.
@@ -70,6 +74,22 @@ uv run cellgemma-pilot bridge-finalize
 Results and the go/no-go decision are in
 [`reports/bridge_pilot.md`](reports/bridge_pilot.md).
 
+## Target-gene-constrained pilot (third pilot)
+
+Bifrost forwards native llama.cpp fields only with the
+`x-bf-passthrough-extra-params: true` header. The constrained pilot uses
+`logit_bias` over single-token target genes:
+
+```bash
+uv run cellgemma-pilot constrained-prepare
+uv run cellgemma-pilot constrained-generate --method logit_bias
+uv run cellgemma-pilot constrained-score
+uv run cellgemma-pilot constrained-decoder
+uv run cellgemma-pilot constrained-finalize
+```
+
+Results: [`reports/bridge_constrained.md`](reports/bridge_constrained.md).
+
 ## Layout
 
 ```
@@ -84,8 +104,9 @@ src/cellgemma_openproblems/
   bridge.py     control variants A/B/C, bridge rows, replicate generation
   bridge_signal.py  replicate-aware signal and bootstrap metrics
   bridge_decoder.py tiny decoder re-check on the best variant
+  constrained.py target-gene token bias, constrained generation and criteria
   cli.py        `cellgemma-pilot` entry point
-tests/          14 unit tests; no network or large data required
+tests/          18 unit tests; no network or large data required
 reports/        committed small results (pilot rows, responses, metrics)
 artifacts/      local only (ignored): prepared arrays, full caches
 ```

@@ -1,0 +1,44 @@
+{
+  "n_target_genes": 5317,
+  "n_target_single_token": 4997,
+  "n_target_multi_token": 320,
+  "multi_token_examples": [
+    "AC004687.1",
+    "AC004865.2",
+    "AC005332.4",
+    "AC006001.3",
+    "AC008038.1",
+    "AC008105.3",
+    "AC008124.1",
+    "AC008969.1",
+    "AC010186.2",
+    "AC010642.2",
+    "AC012146.1",
+    "AC020656.1",
+    "AC022400.7",
+    "AC024293.1",
+    "AC025164.1",
+    "AC027290.2",
+    "AC027644.3",
+    "AC046185.3",
+    "AC058791.1",
+    "AC068587.4"
+  ],
+  "n_non_target_single_token": 14725,
+  "n_format_tokens": 5,
+  "bias_values": {
+    "target": 50.0,
+    "non_target": -50.0,
+    "format": 50.0
+  },
+  "format_tokens": {
+    "236862": "+",
+    "236772": "-",
+    "900": " +",
+    "753": " -",
+    "236743": " "
+  },
+  "n_bias_entries": 19727,
+  "bias_json_chars": 330255,
+  "method": "logit_bias"
+}

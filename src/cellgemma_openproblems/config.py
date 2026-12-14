@@ -65,3 +65,11 @@ STOP = ("<turn|>", "<eos>")
 PREPARED_DIR = ARTIFACT_DIR / "prepared"
 PILOT_DIR = ARTIFACT_DIR / "pilot"
 BRIDGE_DIR = ARTIFACT_DIR / "bridge"
+CONSTRAINED_DIR = ARTIFACT_DIR / "constrained"
+
+# Bifrost only forwards llama.cpp-native fields (grammar, logit_bias, ...)
+# when this header is present.
+BIFROST_PASSTHROUGH_HEADER = "x-bf-passthrough-extra-params"
+CONSTRAINED_TARGET_BIAS = 50.0
+CONSTRAINED_NON_TARGET_BIAS = -50.0
+CONSTRAINED_FORMAT_BIAS = 50.0

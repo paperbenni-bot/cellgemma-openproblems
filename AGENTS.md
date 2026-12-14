@@ -21,6 +21,12 @@ for the OpenProblems perturbation-prediction target
 - Large files stay out of git (`data/`, `artifacts/` are ignored). Only small
   JSON/CSV summaries under `reports/` are committed.
 
+## Bifrost native fields
+
+Bifrost only forwards llama.cpp-native fields (`grammar`, `logit_bias`, ...)
+when the request includes `x-bf-passthrough-extra-params: true`. Both clients
+send this header by default; do not remove it.
+
 ## Bridge-fix pilot
 
 The second pilot uses matched single-cell controls and replicates. Its
@@ -32,6 +38,10 @@ pre-registered go criteria are fixed in the task and must not be moved:
 
 Do not run the full 545-row generation even if the pilot passes; stop and
 recommend the next step.
+
+The constrained pilot uses fixed-k=100 top-k enrichment. It remains NO-GO:
+`is_de` residual sign 0.567 [0.322, 0.756], fixed-k=100 top-k 1.620
+[0.772, 2.671], decoder improvement -0.00071.
 
 ## Reproduce
 

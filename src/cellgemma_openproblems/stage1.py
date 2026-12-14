@@ -55,7 +55,10 @@ def _post_completion(
         "stop": list(config.STOP),
         "stream": False,
     }
-    headers = {"Authorization": f"Bearer {config.API_KEY}"}
+    headers = {
+        "Authorization": f"Bearer {config.API_KEY}",
+        config.BIFROST_PASSTHROUGH_HEADER: "true",
+    }
     response = client.post(f"{config.BASE_URL}/completions", json=body, headers=headers)
     response.raise_for_status()
     payload = response.json()
