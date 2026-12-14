@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Local data and large artifacts (never commit h5ad or generated arrays)
+data/
+artifacts/
+!reports/
+*.h5ad
+*.npz
+*.parquet
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.ty_cache/
+.coverage
+htmlcov/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

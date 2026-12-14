@@ -1,0 +1,21 @@
+{
+  "measured_completion_tokens": 3591,
+  "measured_latency_s": 339.44,
+  "measured_tokens_per_s": 10.579189252887108,
+  "total_rows": 545,
+  "estimates": {
+    "128": {
+      "seconds_per_row": 12.099225842383737,
+      "hours_545_rows": 1.8316883566942046
+    },
+    "256": {
+      "seconds_per_row": 24.198451684767473,
+      "hours_545_rows": 3.663376713388409
+    },
+    "512": {
+      "seconds_per_row": 48.39690336953495,
+      "hours_545_rows": 7.326753426776818
+    }
+  },
+  "note": "linear token scaling; prompt prefill assumed cached/reused"
+}

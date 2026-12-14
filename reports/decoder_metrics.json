@@ -1,0 +1,1643 @@
+{
+  "n_train_rows": 20,
+  "n_test_rows": 10,
+  "feature_names": [
+    "is_up",
+    "is_down",
+    "in_output",
+    "rank_up",
+    "rank_down",
+    "rank_frac_up",
+    "rank_frac_down",
+    "n_up",
+    "n_down",
+    "control",
+    "control_positive",
+    "gene_abs_mean",
+    "gene_de_freq",
+    "cell_B",
+    "cell_Myeloid",
+    "cell_NK"
+  ],
+  "ridge_alpha": 1.0,
+  "models": {
+    "global_mean_pilot": {
+      "n_rows": 10,
+      "rmse": 1.0736189159442628,
+      "rmse_sem": 0.11245831073156992,
+      "mae": 0.7688672682301647,
+      "mae_sem": 0.07886770018011731,
+      "pearson": 0.24547024708425616,
+      "pearson_sem": 0.034961509847684494,
+      "spearman": 0.22140005732274784,
+      "spearman_sem": 0.03136316753240128,
+      "cosine": 0.2475616902402713,
+      "cosine_sem": 0.03652701475406163,
+      "MRRMSE": 1.0736189159442628,
+      "per_row": [
+        {
+          "row_id": "public_test-243",
+          "cell_type": "B cells",
+          "rmse": 0.738780865041375,
+          "mae": 0.5492470545565066,
+          "pearson": 0.12549256575357312,
+          "spearman": 0.110782687978799,
+          "cosine": 0.12454737074345273
+        },
+        {
+          "row_id": "public_test-329",
+          "cell_type": "B cells",
+          "rmse": 0.7118056484407425,
+          "mae": 0.5204752027104497,
+          "pearson": 0.32571893899023546,
+          "spearman": 0.28953233811789847,
+          "cosine": 0.3349778997659596
+        },
+        {
+          "row_id": "public_test-136",
+          "cell_type": "B cells",
+          "rmse": 0.7644681601048674,
+          "mae": 0.5613548518099051,
+          "pearson": 0.2732549128867713,
+          "spearman": 0.22718920142930396,
+          "cosine": 0.2687611620336462
+        },
+        {
+          "row_id": "public_test-65",
+          "cell_type": "B cells",
+          "rmse": 1.6031883645309306,
+          "mae": 1.152729641472859,
+          "pearson": 0.1730968343056154,
+          "spearman": 0.16442116091805772,
+          "cosine": 0.1693763394171651
+        },
+        {
+          "row_id": "public_test-325",
+          "cell_type": "B cells",
+          "rmse": 0.8093439900768487,
+          "mae": 0.5797226816540523,
+          "pearson": 0.36619105494672466,
+          "spearman": 0.33289697440668703,
+          "cosine": 0.37785750208344293
+        },
+        {
+          "row_id": "public_test-43",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.532697403514782,
+          "mae": 1.089432858165197,
+          "pearson": 0.3607292933789184,
+          "spearman": 0.31984150118995947,
+          "cosine": 0.36113259066353703
+        },
+        {
+          "row_id": "public_test-260",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1982849150122934,
+          "mae": 0.8677062160179178,
+          "pearson": 0.07690291309345504,
+          "spearman": 0.04989019463234039,
+          "cosine": 0.06705204021259113
+        },
+        {
+          "row_id": "public_test-326",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1909852204822533,
+          "mae": 0.824800878425527,
+          "pearson": 0.12167809699967017,
+          "spearman": 0.13836806360145965,
+          "cosine": 0.12273736848190729
+        },
+        {
+          "row_id": "public_test-282",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.4161859147767164,
+          "mae": 1.0039981404580887,
+          "pearson": 0.34469601557081336,
+          "spearman": 0.3042751557453851,
+          "cosine": 0.3450504861928818
+        },
+        {
+          "row_id": "public_test-200",
+          "cell_type": "Myeloid cells",
+          "rmse": 0.7704486774618176,
+          "mae": 0.5392051570311436,
+          "pearson": 0.2869418449167846,
+          "spearman": 0.2768032952075873,
+          "cosine": 0.3041241428081291
+        }
+      ]
+    },
+    "global_mean_full": {
+      "n_rows": 10,
+      "rmse": 1.0615737385648654,
+      "rmse_sem": 0.11528463012024939,
+      "mae": 0.7374266817089075,
+      "mae_sem": 0.0807050437569616,
+      "pearson": 0.22958177704285926,
+      "pearson_sem": 0.036937020107404864,
+      "spearman": 0.21432696824189468,
+      "spearman_sem": 0.034179996753380265,
+      "cosine": 0.23208942570831473,
+      "cosine_sem": 0.037300132758299166,
+      "MRRMSE": 1.0615737385648654,
+      "per_row": [
+        {
+          "row_id": "public_test-243",
+          "cell_type": "B cells",
+          "rmse": 0.6763528931078685,
+          "mae": 0.4855171940102941,
+          "pearson": 0.11832754990517222,
+          "spearman": 0.09918535214001505,
+          "cosine": 0.11720827482505734
+        },
+        {
+          "row_id": "public_test-329",
+          "cell_type": "B cells",
+          "rmse": 0.7024861818316702,
+          "mae": 0.4953876603037538,
+          "pearson": 0.2731293626781801,
+          "spearman": 0.23485842210867777,
+          "cosine": 0.28406076557722276
+        },
+        {
+          "row_id": "public_test-136",
+          "cell_type": "B cells",
+          "rmse": 0.7361440621687365,
+          "mae": 0.5166944840712606,
+          "pearson": 0.2648600360487248,
+          "spearman": 0.21002003646175132,
+          "cosine": 0.25962065672532436
+        },
+        {
+          "row_id": "public_test-65",
+          "cell_type": "B cells",
+          "rmse": 1.5779857809244922,
+          "mae": 1.1153325041330233,
+          "pearson": 0.25293663542565653,
+          "spearman": 0.2608252222951021,
+          "cosine": 0.24730881316580297
+        },
+        {
+          "row_id": "public_test-325",
+          "cell_type": "B cells",
+          "rmse": 0.8113245830116816,
+          "mae": 0.5593128990077727,
+          "pearson": 0.3561433313969343,
+          "spearman": 0.32157617932112575,
+          "cosine": 0.3689709242234882
+        },
+        {
+          "row_id": "public_test-43",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.5578779311865736,
+          "mae": 1.0888157731134278,
+          "pearson": 0.384578064205256,
+          "spearman": 0.3569826552973214,
+          "cosine": 0.3841129408792211
+        },
+        {
+          "row_id": "public_test-260",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1659675107888285,
+          "mae": 0.8173555642284533,
+          "pearson": 0.047931795378030724,
+          "spearman": 0.030595964882067096,
+          "cosine": 0.037451445500664926
+        },
+        {
+          "row_id": "public_test-326",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.15467924423625,
+          "mae": 0.7757419089515932,
+          "pearson": 0.15259856212916242,
+          "spearman": 0.18219456987498764,
+          "cosine": 0.1530956361551225
+        },
+        {
+          "row_id": "public_test-282",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.4417980292188866,
+          "mae": 0.9930147671536189,
+          "pearson": 0.340270579257347,
+          "spearman": 0.32951859293267954,
+          "cosine": 0.34023268793856054
+        },
+        {
+          "row_id": "public_test-200",
+          "cell_type": "Myeloid cells",
+          "rmse": 0.7911211691736663,
+          "mae": 0.5270940621158773,
+          "pearson": 0.10504185400412813,
+          "spearman": 0.11751268710521887,
+          "cosine": 0.1288321120926828
+        }
+      ]
+    },
+    "scalar_mean": {
+      "n_rows": 10,
+      "rmse": 1.0882950473516957,
+      "rmse_sem": 0.12135715306618136,
+      "mae": 0.7458159809439671,
+      "mae_sem": 0.0861216520679721,
+      "pearson": null,
+      "pearson_sem": null,
+      "spearman": null,
+      "spearman_sem": null,
+      "cosine": 0.037617791496424115,
+      "cosine_sem": 0.020147018933554986,
+      "MRRMSE": 1.0882950473516957,
+      "per_row": [
+        {
+          "row_id": "public_test-243",
+          "cell_type": "B cells",
+          "rmse": 0.6648530586095368,
+          "mae": 0.46564148823881685,
+          "pearson": null,
+          "spearman": null,
+          "cosine": 0.004215725035986314
+        },
+        {
+          "row_id": "public_test-329",
+          "cell_type": "B cells",
+          "rmse": 0.7288611449909573,
+          "mae": 0.5019002762758488,
+          "pearson": null,
+          "spearman": null,
+          "cosine": 0.09272258575968785
+        },
+        {
+          "row_id": "public_test-136",
+          "cell_type": "B cells",
+          "rmse": 0.7645424161705644,
+          "mae": 0.520595906247501,
+          "pearson": null,
+          "spearman": null,
+          "cosine": -0.00601643831276267
+        },
+        {
+          "row_id": "public_test-65",
+          "cell_type": "B cells",
+          "rmse": 1.621886316180904,
+          "mae": 1.1472608361785288,
+          "pearson": null,
+          "spearman": null,
+          "cosine": -0.00924261600214408
+        },
+        {
+          "row_id": "public_test-325",
+          "cell_type": "B cells",
+          "rmse": 0.862989497798301,
+          "mae": 0.5881875323082674,
+          "pearson": null,
+          "spearman": null,
+          "cosine": 0.11819260636471156
+        },
+        {
+          "row_id": "public_test-43",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.632798206430951,
+          "mae": 1.133810784264042,
+          "pearson": null,
+          "spearman": null,
+          "cosine": 0.0327809417545998
+        },
+        {
+          "row_id": "public_test-260",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.156082377593584,
+          "mae": 0.7938851616976292,
+          "pearson": null,
+          "spearman": null,
+          "cosine": -0.05461847820809625
+        },
+        {
+          "row_id": "public_test-326",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1677645107453807,
+          "mae": 0.7739573255383618,
+          "pearson": null,
+          "spearman": null,
+          "cosine": 0.016522627493340873
+        },
+        {
+          "row_id": "public_test-282",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.5046376169789824,
+          "mae": 1.0294319079735605,
+          "pearson": null,
+          "spearman": null,
+          "cosine": 0.03101090846677836
+        },
+        {
+          "row_id": "public_test-200",
+          "cell_type": "Myeloid cells",
+          "rmse": 0.778535328017795,
+          "mae": 0.5034885907171142,
+          "pearson": null,
+          "spearman": null,
+          "cosine": 0.15061005261213933
+        }
+      ]
+    },
+    "zero": {
+      "n_rows": 10,
+      "rmse": 1.0885135055492279,
+      "rmse_sem": 0.121087436861253,
+      "mae": 0.7425694517418927,
+      "mae_sem": 0.0860001746019157,
+      "pearson": null,
+      "pearson_sem": null,
+      "spearman": null,
+      "spearman_sem": null,
+      "cosine": null,
+      "cosine_sem": null,
+      "MRRMSE": 1.0885135055492279,
+      "per_row": [
+        {
+          "row_id": "public_test-243",
+          "cell_type": "B cells",
+          "rmse": 0.6617090807697277,
+          "mae": 0.458796666983147,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-329",
+          "cell_type": "B cells",
+          "rmse": 0.7320145421276101,
+          "mae": 0.5013581091077011,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-136",
+          "cell_type": "B cells",
+          "rmse": 0.761157425394875,
+          "mae": 0.5157156489128127,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-65",
+          "cell_type": "B cells",
+          "rmse": 1.6198608659001141,
+          "mae": 1.143631577428221,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-325",
+          "cell_type": "B cells",
+          "rmse": 0.8683577961114233,
+          "mae": 0.5888331390461273,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-43",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.6336171881460881,
+          "mae": 1.129581506026736,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-260",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.150437113522853,
+          "mae": 0.7830639230227825,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-326",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.166930714024739,
+          "mae": 0.7714579664925528,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-282",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.5052184388374756,
+          "mae": 1.028900903497687,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        },
+        {
+          "row_id": "public_test-200",
+          "cell_type": "Myeloid cells",
+          "rmse": 0.7858318906573735,
+          "mae": 0.5043550769011597,
+          "pearson": null,
+          "spearman": null,
+          "cosine": null
+        }
+      ]
+    },
+    "ridge_full": {
+      "n_rows": 10,
+      "rmse": 1.0636229275975846,
+      "rmse_sem": 0.1151985503580841,
+      "mae": 0.7404379425473635,
+      "mae_sem": 0.08055571512035029,
+      "pearson": 0.22917323339526852,
+      "pearson_sem": 0.036746555893214704,
+      "spearman": 0.21430631692486884,
+      "spearman_sem": 0.0340574906735248,
+      "cosine": 0.22641447101633375,
+      "cosine_sem": 0.037142623143616584,
+      "MRRMSE": 1.0636229275975846,
+      "per_row": [
+        {
+          "row_id": "public_test-243",
+          "cell_type": "B cells",
+          "rmse": 0.6790834709495839,
+          "mae": 0.48956159957257384,
+          "pearson": 0.11901701616076563,
+          "spearman": 0.09956352682895614,
+          "cosine": 0.11450219978208999
+        },
+        {
+          "row_id": "public_test-329",
+          "cell_type": "B cells",
+          "rmse": 0.7027048551004793,
+          "mae": 0.49563245759585856,
+          "pearson": 0.2716458141679504,
+          "spearman": 0.23404844753011642,
+          "cosine": 0.2832295404924342
+        },
+        {
+          "row_id": "public_test-136",
+          "cell_type": "B cells",
+          "rmse": 0.7455108639473781,
+          "mae": 0.5284419704004193,
+          "pearson": 0.26591152385004785,
+          "spearman": 0.21050438883477532,
+          "cosine": 0.23253259641522367
+        },
+        {
+          "row_id": "public_test-65",
+          "cell_type": "B cells",
+          "rmse": 1.5828770351237937,
+          "mae": 1.1222192253493184,
+          "pearson": 0.25116769290334,
+          "spearman": 0.26112571990771954,
+          "cosine": 0.22006388461766935
+        },
+        {
+          "row_id": "public_test-325",
+          "cell_type": "B cells",
+          "rmse": 0.8125627570815326,
+          "mae": 0.559547641011013,
+          "pearson": 0.35482628398022814,
+          "spearman": 0.32102844814355136,
+          "cosine": 0.3647452357472755
+        },
+        {
+          "row_id": "public_test-43",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.5584685622913308,
+          "mae": 1.0887126749449996,
+          "pearson": 0.38227220848638765,
+          "spearman": 0.3552726955601081,
+          "cosine": 0.38280648026074376
+        },
+        {
+          "row_id": "public_test-260",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1689651504478082,
+          "mae": 0.8235431934125891,
+          "pearson": 0.05092956828696856,
+          "spearman": 0.032452236776717845,
+          "cosine": 0.031097886829156502
+        },
+        {
+          "row_id": "public_test-326",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.155130527434358,
+          "mae": 0.7762802252755381,
+          "pearson": 0.15104940409210188,
+          "spearman": 0.18189972377870076,
+          "cosine": 0.15145018235255886
+        },
+        {
+          "row_id": "public_test-282",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.4415474871080496,
+          "mae": 0.9920302350782719,
+          "pearson": 0.34196314554308477,
+          "spearman": 0.3309981246080194,
+          "cosine": 0.3430821887275534
+        },
+        {
+          "row_id": "public_test-200",
+          "cell_type": "Myeloid cells",
+          "rmse": 0.7893785664915314,
+          "mae": 0.528410202833053,
+          "pearson": 0.10294967648181022,
+          "spearman": 0.1161698572800236,
+          "cosine": 0.14063451493863208
+        }
+      ]
+    },
+    "ridge_prior_only": {
+      "n_rows": 10,
+      "rmse": 1.061529025593791,
+      "rmse_sem": 0.115262989036498,
+      "mae": 0.737742535672699,
+      "mae_sem": 0.08065562881591196,
+      "pearson": 0.23008984232048618,
+      "pearson_sem": 0.03678573017068235,
+      "spearman": 0.2146268266257127,
+      "spearman_sem": 0.03410246042678828,
+      "cosine": 0.23237681668767068,
+      "cosine_sem": 0.03718777388443721,
+      "MRRMSE": 1.061529025593791,
+      "per_row": [
+        {
+          "row_id": "public_test-243",
+          "cell_type": "B cells",
+          "rmse": 0.6766270090898134,
+          "mae": 0.48623019598540956,
+          "pearson": 0.1200488037202613,
+          "spearman": 0.0999198137631985,
+          "cosine": 0.11817274848582669
+        },
+        {
+          "row_id": "public_test-329",
+          "cell_type": "B cells",
+          "rmse": 0.7024293808338246,
+          "mae": 0.4959008748921132,
+          "pearson": 0.2722724021956939,
+          "spearman": 0.23431321392067062,
+          "cosine": 0.2846557854873413
+        },
+        {
+          "row_id": "public_test-136",
+          "cell_type": "B cells",
+          "rmse": 0.736436618781236,
+          "mae": 0.51730774330058,
+          "pearson": 0.26636388229397207,
+          "spearman": 0.2104553473552859,
+          "cosine": 0.25891238611945455
+        },
+        {
+          "row_id": "public_test-65",
+          "cell_type": "B cells",
+          "rmse": 1.5778558306602064,
+          "mae": 1.1154960535331437,
+          "pearson": 0.25484130575869773,
+          "spearman": 0.2619572476566364,
+          "cosine": 0.24696054399485975
+        },
+        {
+          "row_id": "public_test-325",
+          "cell_type": "B cells",
+          "rmse": 0.8110141050042184,
+          "mae": 0.5596296989171029,
+          "pearson": 0.354715934343169,
+          "spearman": 0.32085293719107283,
+          "cosine": 0.36935568723413126
+        },
+        {
+          "row_id": "public_test-43",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.5579202157743888,
+          "mae": 1.089079468602655,
+          "pearson": 0.3838582297826511,
+          "spearman": 0.3568548204332029,
+          "cosine": 0.38289917563410936
+        },
+        {
+          "row_id": "public_test-260",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1660490349912112,
+          "mae": 0.8178605848786648,
+          "pearson": 0.04918223638141921,
+          "spearman": 0.03158987182379631,
+          "cosine": 0.037848258097461944
+        },
+        {
+          "row_id": "public_test-326",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1548123127149896,
+          "mae": 0.776007563630176,
+          "pearson": 0.15242249072664737,
+          "spearman": 0.18228501215756246,
+          "cosine": 0.15276717341504456
+        },
+        {
+          "row_id": "public_test-282",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.4413276449687966,
+          "mae": 0.9927792788855434,
+          "pearson": 0.341811989193265,
+          "spearman": 0.330385897726304,
+          "cosine": 0.3413225399947165
+        },
+        {
+          "row_id": "public_test-200",
+          "cell_type": "Myeloid cells",
+          "rmse": 0.7908181031192267,
+          "mae": 0.5271338941016004,
+          "pearson": 0.10538114880908533,
+          "spearman": 0.11765410422939697,
+          "cosine": 0.13087386841376122
+        }
+      ]
+    },
+    "ridge_llm_only": {
+      "n_rows": 10,
+      "rmse": 1.0635551315016114,
+      "rmse_sem": 0.11519840450995028,
+      "mae": 0.7403926041634651,
+      "mae_sem": 0.08056049011867487,
+      "pearson": 0.22943485885028983,
+      "pearson_sem": 0.03690139257821435,
+      "spearman": 0.2145655574633829,
+      "spearman_sem": 0.03419626905223351,
+      "cosine": 0.22667905505048305,
+      "cosine_sem": 0.03732067916614917,
+      "MRRMSE": 1.0635551315016114,
+      "per_row": [
+        {
+          "row_id": "public_test-243",
+          "cell_type": "B cells",
+          "rmse": 0.6791534800543403,
+          "mae": 0.48957874363863413,
+          "pearson": 0.11850897212852908,
+          "spearman": 0.0995623035112732,
+          "cosine": 0.11401008126243425
+        },
+        {
+          "row_id": "public_test-329",
+          "cell_type": "B cells",
+          "rmse": 0.7024091473293381,
+          "mae": 0.4954136986812745,
+          "pearson": 0.2728258080781442,
+          "spearman": 0.23490496322545384,
+          "cosine": 0.28438966082482775
+        },
+        {
+          "row_id": "public_test-136",
+          "cell_type": "B cells",
+          "rmse": 0.7456802118381733,
+          "mae": 0.5284669853577805,
+          "pearson": 0.2651705113280682,
+          "spearman": 0.21038630049833712,
+          "cosine": 0.23182723736588717
+        },
+        {
+          "row_id": "public_test-65",
+          "cell_type": "B cells",
+          "rmse": 1.5830111799275188,
+          "mae": 1.1223162724134355,
+          "pearson": 0.2507056650017993,
+          "spearman": 0.26070186650958677,
+          "cosine": 0.2196060640662458
+        },
+        {
+          "row_id": "public_test-325",
+          "cell_type": "B cells",
+          "rmse": 0.812270267902039,
+          "mae": 0.5593900810695989,
+          "pearson": 0.35607754325287844,
+          "spearman": 0.32178372421853735,
+          "cosine": 0.36598658565024544
+        },
+        {
+          "row_id": "public_test-43",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.5580934879990227,
+          "mae": 1.0884349885102098,
+          "pearson": 0.38384835987819393,
+          "spearman": 0.35669399408014035,
+          "cosine": 0.38436330469389823
+        },
+        {
+          "row_id": "public_test-260",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1691643779651097,
+          "mae": 0.8236704086195091,
+          "pearson": 0.05004113612640563,
+          "spearman": 0.031578787275032515,
+          "cosine": 0.030248031294673943
+        },
+        {
+          "row_id": "public_test-326",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.1548438982131044,
+          "mae": 0.7761723137161451,
+          "pearson": 0.15225063442957656,
+          "spearman": 0.18267986523521176,
+          "cosine": 0.1526287202666959
+        },
+        {
+          "row_id": "public_test-282",
+          "cell_type": "Myeloid cells",
+          "rmse": 1.441577961224755,
+          "mae": 0.9920819352299709,
+          "pearson": 0.34187235255270876,
+          "spearman": 0.3311432046476176,
+          "cosine": 0.34299127935190465
+        },
+        {
+          "row_id": "public_test-200",
+          "cell_type": "Myeloid cells",
+          "rmse": 0.7893473025627117,
+          "mae": 0.5284006143980929,
+          "pearson": 0.10304760572659438,
+          "spearman": 0.1162205654326387,
+          "cosine": 0.1407395857280171
+        }
+      ]
+    }
+  },
+  "by_cell_type": {
+    "B cells": {
+      "global_mean_pilot": {
+        "n_rows": 5,
+        "rmse": 0.9255174056389528,
+        "rmse_sem": 0.1701784800224655,
+        "mae": 0.6727058864407545,
+        "mae_sem": 0.1203918599657193,
+        "pearson": 0.252750861376584,
+        "pearson_sem": 0.04536125650248871,
+        "spearman": 0.22496447257014923,
+        "spearman_sem": 0.04032763081985539,
+        "cosine": 0.2551040548087333,
+        "cosine_sem": 0.04797345382824125,
+        "MRRMSE": 0.9255174056389528,
+        "per_row": [
+          {
+            "row_id": "public_test-243",
+            "cell_type": "B cells",
+            "rmse": 0.738780865041375,
+            "mae": 0.5492470545565066,
+            "pearson": 0.12549256575357312,
+            "spearman": 0.110782687978799,
+            "cosine": 0.12454737074345273
+          },
+          {
+            "row_id": "public_test-329",
+            "cell_type": "B cells",
+            "rmse": 0.7118056484407425,
+            "mae": 0.5204752027104497,
+            "pearson": 0.32571893899023546,
+            "spearman": 0.28953233811789847,
+            "cosine": 0.3349778997659596
+          },
+          {
+            "row_id": "public_test-136",
+            "cell_type": "B cells",
+            "rmse": 0.7644681601048674,
+            "mae": 0.5613548518099051,
+            "pearson": 0.2732549128867713,
+            "spearman": 0.22718920142930396,
+            "cosine": 0.2687611620336462
+          },
+          {
+            "row_id": "public_test-65",
+            "cell_type": "B cells",
+            "rmse": 1.6031883645309306,
+            "mae": 1.152729641472859,
+            "pearson": 0.1730968343056154,
+            "spearman": 0.16442116091805772,
+            "cosine": 0.1693763394171651
+          },
+          {
+            "row_id": "public_test-325",
+            "cell_type": "B cells",
+            "rmse": 0.8093439900768487,
+            "mae": 0.5797226816540523,
+            "pearson": 0.36619105494672466,
+            "spearman": 0.33289697440668703,
+            "cosine": 0.37785750208344293
+          }
+        ]
+      },
+      "global_mean_full": {
+        "n_rows": 5,
+        "rmse": 0.9008587002088898,
+        "rmse_sem": 0.17079269115433734,
+        "mae": 0.6344489483052209,
+        "mae_sem": 0.12088822177421549,
+        "pearson": 0.2530793830909336,
+        "pearson_sem": 0.03828905837821173,
+        "spearman": 0.22529304246533438,
+        "spearman_sem": 0.036579289909414184,
+        "cosine": 0.2554338869033791,
+        "cosine_sem": 0.040558613589005046,
+        "MRRMSE": 0.9008587002088898,
+        "per_row": [
+          {
+            "row_id": "public_test-243",
+            "cell_type": "B cells",
+            "rmse": 0.6763528931078685,
+            "mae": 0.4855171940102941,
+            "pearson": 0.11832754990517222,
+            "spearman": 0.09918535214001505,
+            "cosine": 0.11720827482505734
+          },
+          {
+            "row_id": "public_test-329",
+            "cell_type": "B cells",
+            "rmse": 0.7024861818316702,
+            "mae": 0.4953876603037538,
+            "pearson": 0.2731293626781801,
+            "spearman": 0.23485842210867777,
+            "cosine": 0.28406076557722276
+          },
+          {
+            "row_id": "public_test-136",
+            "cell_type": "B cells",
+            "rmse": 0.7361440621687365,
+            "mae": 0.5166944840712606,
+            "pearson": 0.2648600360487248,
+            "spearman": 0.21002003646175132,
+            "cosine": 0.25962065672532436
+          },
+          {
+            "row_id": "public_test-65",
+            "cell_type": "B cells",
+            "rmse": 1.5779857809244922,
+            "mae": 1.1153325041330233,
+            "pearson": 0.25293663542565653,
+            "spearman": 0.2608252222951021,
+            "cosine": 0.24730881316580297
+          },
+          {
+            "row_id": "public_test-325",
+            "cell_type": "B cells",
+            "rmse": 0.8113245830116816,
+            "mae": 0.5593128990077727,
+            "pearson": 0.3561433313969343,
+            "spearman": 0.32157617932112575,
+            "cosine": 0.3689709242234882
+          }
+        ]
+      },
+      "scalar_mean": {
+        "n_rows": 5,
+        "rmse": 0.9286264867500528,
+        "rmse_sem": 0.17625600710333367,
+        "mae": 0.6447172078497925,
+        "mae_sem": 0.12720388936673152,
+        "pearson": null,
+        "pearson_sem": null,
+        "spearman": null,
+        "spearman_sem": null,
+        "cosine": 0.03997437256909579,
+        "cosine_sem": 0.027126199158650426,
+        "MRRMSE": 0.9286264867500528,
+        "per_row": [
+          {
+            "row_id": "public_test-243",
+            "cell_type": "B cells",
+            "rmse": 0.6648530586095368,
+            "mae": 0.46564148823881685,
+            "pearson": null,
+            "spearman": null,
+            "cosine": 0.004215725035986314
+          },
+          {
+            "row_id": "public_test-329",
+            "cell_type": "B cells",
+            "rmse": 0.7288611449909573,
+            "mae": 0.5019002762758488,
+            "pearson": null,
+            "spearman": null,
+            "cosine": 0.09272258575968785
+          },
+          {
+            "row_id": "public_test-136",
+            "cell_type": "B cells",
+            "rmse": 0.7645424161705644,
+            "mae": 0.520595906247501,
+            "pearson": null,
+            "spearman": null,
+            "cosine": -0.00601643831276267
+          },
+          {
+            "row_id": "public_test-65",
+            "cell_type": "B cells",
+            "rmse": 1.621886316180904,
+            "mae": 1.1472608361785288,
+            "pearson": null,
+            "spearman": null,
+            "cosine": -0.00924261600214408
+          },
+          {
+            "row_id": "public_test-325",
+            "cell_type": "B cells",
+            "rmse": 0.862989497798301,
+            "mae": 0.5881875323082674,
+            "pearson": null,
+            "spearman": null,
+            "cosine": 0.11819260636471156
+          }
+        ]
+      },
+      "zero": {
+        "n_rows": 5,
+        "rmse": 0.92861994206075,
+        "rmse_sem": 0.1759807271650463,
+        "mae": 0.6416670282956018,
+        "mae_sem": 0.12723044845039871,
+        "pearson": null,
+        "pearson_sem": null,
+        "spearman": null,
+        "spearman_sem": null,
+        "cosine": null,
+        "cosine_sem": null,
+        "MRRMSE": 0.92861994206075,
+        "per_row": [
+          {
+            "row_id": "public_test-243",
+            "cell_type": "B cells",
+            "rmse": 0.6617090807697277,
+            "mae": 0.458796666983147,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          },
+          {
+            "row_id": "public_test-329",
+            "cell_type": "B cells",
+            "rmse": 0.7320145421276101,
+            "mae": 0.5013581091077011,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          },
+          {
+            "row_id": "public_test-136",
+            "cell_type": "B cells",
+            "rmse": 0.761157425394875,
+            "mae": 0.5157156489128127,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          },
+          {
+            "row_id": "public_test-65",
+            "cell_type": "B cells",
+            "rmse": 1.6198608659001141,
+            "mae": 1.143631577428221,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          },
+          {
+            "row_id": "public_test-325",
+            "cell_type": "B cells",
+            "rmse": 0.8683577961114233,
+            "mae": 0.5888331390461273,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          }
+        ]
+      },
+      "ridge_full": {
+        "n_rows": 5,
+        "rmse": 0.9045477964405535,
+        "rmse_sem": 0.17109343711159908,
+        "mae": 0.6390805787858367,
+        "mae_sem": 0.12143365066522116,
+        "pearson": 0.2525136662124664,
+        "pearson_sem": 0.037971423892405376,
+        "spearman": 0.22525410624902378,
+        "spearman_sem": 0.03643659807743407,
+        "cosine": 0.2430146914109385,
+        "cosine_sem": 0.040980259798886344,
+        "MRRMSE": 0.9045477964405535,
+        "per_row": [
+          {
+            "row_id": "public_test-243",
+            "cell_type": "B cells",
+            "rmse": 0.6790834709495839,
+            "mae": 0.48956159957257384,
+            "pearson": 0.11901701616076563,
+            "spearman": 0.09956352682895614,
+            "cosine": 0.11450219978208999
+          },
+          {
+            "row_id": "public_test-329",
+            "cell_type": "B cells",
+            "rmse": 0.7027048551004793,
+            "mae": 0.49563245759585856,
+            "pearson": 0.2716458141679504,
+            "spearman": 0.23404844753011642,
+            "cosine": 0.2832295404924342
+          },
+          {
+            "row_id": "public_test-136",
+            "cell_type": "B cells",
+            "rmse": 0.7455108639473781,
+            "mae": 0.5284419704004193,
+            "pearson": 0.26591152385004785,
+            "spearman": 0.21050438883477532,
+            "cosine": 0.23253259641522367
+          },
+          {
+            "row_id": "public_test-65",
+            "cell_type": "B cells",
+            "rmse": 1.5828770351237937,
+            "mae": 1.1222192253493184,
+            "pearson": 0.25116769290334,
+            "spearman": 0.26112571990771954,
+            "cosine": 0.22006388461766935
+          },
+          {
+            "row_id": "public_test-325",
+            "cell_type": "B cells",
+            "rmse": 0.8125627570815326,
+            "mae": 0.559547641011013,
+            "pearson": 0.35482628398022814,
+            "spearman": 0.32102844814355136,
+            "cosine": 0.3647452357472755
+          }
+        ]
+      },
+      "ridge_prior_only": {
+        "n_rows": 5,
+        "rmse": 0.9008725888738598,
+        "rmse_sem": 0.17074627842402712,
+        "mae": 0.6349129133256699,
+        "mae_sem": 0.12080761364771869,
+        "pearson": 0.2536484656623588,
+        "pearson_sem": 0.037797790012246694,
+        "spearman": 0.22549971197737287,
+        "spearman_sem": 0.03639760364730662,
+        "cosine": 0.2556114302643227,
+        "cosine_sem": 0.04047002344683663,
+        "MRRMSE": 0.9008725888738598,
+        "per_row": [
+          {
+            "row_id": "public_test-243",
+            "cell_type": "B cells",
+            "rmse": 0.6766270090898134,
+            "mae": 0.48623019598540956,
+            "pearson": 0.1200488037202613,
+            "spearman": 0.0999198137631985,
+            "cosine": 0.11817274848582669
+          },
+          {
+            "row_id": "public_test-329",
+            "cell_type": "B cells",
+            "rmse": 0.7024293808338246,
+            "mae": 0.4959008748921132,
+            "pearson": 0.2722724021956939,
+            "spearman": 0.23431321392067062,
+            "cosine": 0.2846557854873413
+          },
+          {
+            "row_id": "public_test-136",
+            "cell_type": "B cells",
+            "rmse": 0.736436618781236,
+            "mae": 0.51730774330058,
+            "pearson": 0.26636388229397207,
+            "spearman": 0.2104553473552859,
+            "cosine": 0.25891238611945455
+          },
+          {
+            "row_id": "public_test-65",
+            "cell_type": "B cells",
+            "rmse": 1.5778558306602064,
+            "mae": 1.1154960535331437,
+            "pearson": 0.25484130575869773,
+            "spearman": 0.2619572476566364,
+            "cosine": 0.24696054399485975
+          },
+          {
+            "row_id": "public_test-325",
+            "cell_type": "B cells",
+            "rmse": 0.8110141050042184,
+            "mae": 0.5596296989171029,
+            "pearson": 0.354715934343169,
+            "spearman": 0.32085293719107283,
+            "cosine": 0.36935568723413126
+          }
+        ]
+      },
+      "ridge_llm_only": {
+        "n_rows": 5,
+        "rmse": 0.904504857410282,
+        "rmse_sem": 0.1711328776927545,
+        "mae": 0.6390331562321446,
+        "mae_sem": 0.1214688515587314,
+        "pearson": 0.25265769995788384,
+        "pearson_sem": 0.038248319335234614,
+        "spearman": 0.22546783159263764,
+        "spearman_sem": 0.036528689015555525,
+        "cosine": 0.24316392583392812,
+        "cosine_sem": 0.04132140844282715,
+        "MRRMSE": 0.904504857410282,
+        "per_row": [
+          {
+            "row_id": "public_test-243",
+            "cell_type": "B cells",
+            "rmse": 0.6791534800543403,
+            "mae": 0.48957874363863413,
+            "pearson": 0.11850897212852908,
+            "spearman": 0.0995623035112732,
+            "cosine": 0.11401008126243425
+          },
+          {
+            "row_id": "public_test-329",
+            "cell_type": "B cells",
+            "rmse": 0.7024091473293381,
+            "mae": 0.4954136986812745,
+            "pearson": 0.2728258080781442,
+            "spearman": 0.23490496322545384,
+            "cosine": 0.28438966082482775
+          },
+          {
+            "row_id": "public_test-136",
+            "cell_type": "B cells",
+            "rmse": 0.7456802118381733,
+            "mae": 0.5284669853577805,
+            "pearson": 0.2651705113280682,
+            "spearman": 0.21038630049833712,
+            "cosine": 0.23182723736588717
+          },
+          {
+            "row_id": "public_test-65",
+            "cell_type": "B cells",
+            "rmse": 1.5830111799275188,
+            "mae": 1.1223162724134355,
+            "pearson": 0.2507056650017993,
+            "spearman": 0.26070186650958677,
+            "cosine": 0.2196060640662458
+          },
+          {
+            "row_id": "public_test-325",
+            "cell_type": "B cells",
+            "rmse": 0.812270267902039,
+            "mae": 0.5593900810695989,
+            "pearson": 0.35607754325287844,
+            "spearman": 0.32178372421853735,
+            "cosine": 0.36598658565024544
+          }
+        ]
+      }
+    },
+    "Myeloid cells": {
+      "global_mean_pilot": {
+        "n_rows": 5,
+        "rmse": 1.2217204262495724,
+        "rmse_sem": 0.1303195253850278,
+        "mae": 0.865028650019575,
+        "mae_sem": 0.09419558361634706,
+        "pearson": 0.2381896327919283,
+        "pearson_sem": 0.058448567176727535,
+        "spearman": 0.2178356420753464,
+        "spearman_sem": 0.05285590708638071,
+        "cosine": 0.24001932567180928,
+        "cosine_sem": 0.060614410225154146,
+        "MRRMSE": 1.2217204262495724,
+        "per_row": [
+          {
+            "row_id": "public_test-43",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.532697403514782,
+            "mae": 1.089432858165197,
+            "pearson": 0.3607292933789184,
+            "spearman": 0.31984150118995947,
+            "cosine": 0.36113259066353703
+          },
+          {
+            "row_id": "public_test-260",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1982849150122934,
+            "mae": 0.8677062160179178,
+            "pearson": 0.07690291309345504,
+            "spearman": 0.04989019463234039,
+            "cosine": 0.06705204021259113
+          },
+          {
+            "row_id": "public_test-326",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1909852204822533,
+            "mae": 0.824800878425527,
+            "pearson": 0.12167809699967017,
+            "spearman": 0.13836806360145965,
+            "cosine": 0.12273736848190729
+          },
+          {
+            "row_id": "public_test-282",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.4161859147767164,
+            "mae": 1.0039981404580887,
+            "pearson": 0.34469601557081336,
+            "spearman": 0.3042751557453851,
+            "cosine": 0.3450504861928818
+          },
+          {
+            "row_id": "public_test-200",
+            "cell_type": "Myeloid cells",
+            "rmse": 0.7704486774618176,
+            "mae": 0.5392051570311436,
+            "pearson": 0.2869418449167846,
+            "spearman": 0.2768032952075873,
+            "cosine": 0.3041241428081291
+          }
+        ]
+      },
+      "global_mean_full": {
+        "n_rows": 5,
+        "rmse": 1.2222887769208408,
+        "rmse_sem": 0.13312644970181545,
+        "mae": 0.8404044151125941,
+        "mae_sem": 0.09692109905973312,
+        "pearson": 0.20608417099478488,
+        "pearson_sem": 0.06631308172888199,
+        "spearman": 0.2033608940184549,
+        "spearman_sem": 0.06212127621886821,
+        "cosine": 0.20874496451325036,
+        "cosine_sem": 0.06590422214497477,
+        "MRRMSE": 1.2222887769208408,
+        "per_row": [
+          {
+            "row_id": "public_test-43",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.5578779311865736,
+            "mae": 1.0888157731134278,
+            "pearson": 0.384578064205256,
+            "spearman": 0.3569826552973214,
+            "cosine": 0.3841129408792211
+          },
+          {
+            "row_id": "public_test-260",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1659675107888285,
+            "mae": 0.8173555642284533,
+            "pearson": 0.047931795378030724,
+            "spearman": 0.030595964882067096,
+            "cosine": 0.037451445500664926
+          },
+          {
+            "row_id": "public_test-326",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.15467924423625,
+            "mae": 0.7757419089515932,
+            "pearson": 0.15259856212916242,
+            "spearman": 0.18219456987498764,
+            "cosine": 0.1530956361551225
+          },
+          {
+            "row_id": "public_test-282",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.4417980292188866,
+            "mae": 0.9930147671536189,
+            "pearson": 0.340270579257347,
+            "spearman": 0.32951859293267954,
+            "cosine": 0.34023268793856054
+          },
+          {
+            "row_id": "public_test-200",
+            "cell_type": "Myeloid cells",
+            "rmse": 0.7911211691736663,
+            "mae": 0.5270940621158773,
+            "pearson": 0.10504185400412813,
+            "spearman": 0.11751268710521887,
+            "cosine": 0.1288321120926828
+          }
+        ]
+      },
+      "scalar_mean": {
+        "n_rows": 5,
+        "rmse": 1.2479636079533387,
+        "rmse_sem": 0.14986930652794758,
+        "mae": 0.8469147540381415,
+        "mae_sem": 0.10993140982689355,
+        "pearson": null,
+        "pearson_sem": null,
+        "spearman": null,
+        "spearman_sem": null,
+        "cosine": 0.03526121042375242,
+        "cosine_sem": 0.03298413642373861,
+        "MRRMSE": 1.2479636079533387,
+        "per_row": [
+          {
+            "row_id": "public_test-43",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.632798206430951,
+            "mae": 1.133810784264042,
+            "pearson": null,
+            "spearman": null,
+            "cosine": 0.0327809417545998
+          },
+          {
+            "row_id": "public_test-260",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.156082377593584,
+            "mae": 0.7938851616976292,
+            "pearson": null,
+            "spearman": null,
+            "cosine": -0.05461847820809625
+          },
+          {
+            "row_id": "public_test-326",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1677645107453807,
+            "mae": 0.7739573255383618,
+            "pearson": null,
+            "spearman": null,
+            "cosine": 0.016522627493340873
+          },
+          {
+            "row_id": "public_test-282",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.5046376169789824,
+            "mae": 1.0294319079735605,
+            "pearson": null,
+            "spearman": null,
+            "cosine": 0.03101090846677836
+          },
+          {
+            "row_id": "public_test-200",
+            "cell_type": "Myeloid cells",
+            "rmse": 0.778535328017795,
+            "mae": 0.5034885907171142,
+            "pearson": null,
+            "spearman": null,
+            "cosine": 0.15061005261213933
+          }
+        ]
+      },
+      "zero": {
+        "n_rows": 5,
+        "rmse": 1.248407069037706,
+        "rmse_sem": 0.14908910419365087,
+        "mae": 0.8434718751881837,
+        "mae_sem": 0.10956230465111198,
+        "pearson": null,
+        "pearson_sem": null,
+        "spearman": null,
+        "spearman_sem": null,
+        "cosine": null,
+        "cosine_sem": null,
+        "MRRMSE": 1.248407069037706,
+        "per_row": [
+          {
+            "row_id": "public_test-43",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.6336171881460881,
+            "mae": 1.129581506026736,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          },
+          {
+            "row_id": "public_test-260",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.150437113522853,
+            "mae": 0.7830639230227825,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          },
+          {
+            "row_id": "public_test-326",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.166930714024739,
+            "mae": 0.7714579664925528,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          },
+          {
+            "row_id": "public_test-282",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.5052184388374756,
+            "mae": 1.028900903497687,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          },
+          {
+            "row_id": "public_test-200",
+            "cell_type": "Myeloid cells",
+            "rmse": 0.7858318906573735,
+            "mae": 0.5043550769011597,
+            "pearson": null,
+            "spearman": null,
+            "cosine": null
+          }
+        ]
+      },
+      "ridge_full": {
+        "n_rows": 5,
+        "rmse": 1.2226980587546157,
+        "rmse_sem": 0.13338952028455664,
+        "mae": 0.8417953063088902,
+        "mae_sem": 0.09653349400727936,
+        "pearson": 0.2058328005780706,
+        "pearson_sem": 0.06604676548170536,
+        "spearman": 0.20335852760071393,
+        "spearman_sem": 0.061903588703709406,
+        "cosine": 0.20981425062172893,
+        "cosine_sem": 0.06626401505485692,
+        "MRRMSE": 1.2226980587546157,
+        "per_row": [
+          {
+            "row_id": "public_test-43",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.5584685622913308,
+            "mae": 1.0887126749449996,
+            "pearson": 0.38227220848638765,
+            "spearman": 0.3552726955601081,
+            "cosine": 0.38280648026074376
+          },
+          {
+            "row_id": "public_test-260",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1689651504478082,
+            "mae": 0.8235431934125891,
+            "pearson": 0.05092956828696856,
+            "spearman": 0.032452236776717845,
+            "cosine": 0.031097886829156502
+          },
+          {
+            "row_id": "public_test-326",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.155130527434358,
+            "mae": 0.7762802252755381,
+            "pearson": 0.15104940409210188,
+            "spearman": 0.18189972377870076,
+            "cosine": 0.15145018235255886
+          },
+          {
+            "row_id": "public_test-282",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.4415474871080496,
+            "mae": 0.9920302350782719,
+            "pearson": 0.34196314554308477,
+            "spearman": 0.3309981246080194,
+            "cosine": 0.3430821887275534
+          },
+          {
+            "row_id": "public_test-200",
+            "cell_type": "Myeloid cells",
+            "rmse": 0.7893785664915314,
+            "mae": 0.528410202833053,
+            "pearson": 0.10294967648181022,
+            "spearman": 0.1161698572800236,
+            "cosine": 0.14063451493863208
+          }
+        ]
+      },
+      "ridge_prior_only": {
+        "n_rows": 5,
+        "rmse": 1.2221854623137225,
+        "rmse_sem": 0.13313702701313904,
+        "mae": 0.8405721580197281,
+        "mae_sem": 0.09691512749479807,
+        "pearson": 0.20653121897861357,
+        "pearson_sem": 0.06620556964609636,
+        "spearman": 0.2037539412740525,
+        "spearman_sem": 0.062044377368310914,
+        "cosine": 0.2091422031110187,
+        "cosine_sem": 0.06569201578079685,
+        "MRRMSE": 1.2221854623137225,
+        "per_row": [
+          {
+            "row_id": "public_test-43",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.5579202157743888,
+            "mae": 1.089079468602655,
+            "pearson": 0.3838582297826511,
+            "spearman": 0.3568548204332029,
+            "cosine": 0.38289917563410936
+          },
+          {
+            "row_id": "public_test-260",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1660490349912112,
+            "mae": 0.8178605848786648,
+            "pearson": 0.04918223638141921,
+            "spearman": 0.03158987182379631,
+            "cosine": 0.037848258097461944
+          },
+          {
+            "row_id": "public_test-326",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1548123127149896,
+            "mae": 0.776007563630176,
+            "pearson": 0.15242249072664737,
+            "spearman": 0.18228501215756246,
+            "cosine": 0.15276717341504456
+          },
+          {
+            "row_id": "public_test-282",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.4413276449687966,
+            "mae": 0.9927792788855434,
+            "pearson": 0.341811989193265,
+            "spearman": 0.330385897726304,
+            "cosine": 0.3413225399947165
+          },
+          {
+            "row_id": "public_test-200",
+            "cell_type": "Myeloid cells",
+            "rmse": 0.7908181031192267,
+            "mae": 0.5271338941016004,
+            "pearson": 0.10538114880908533,
+            "spearman": 0.11765410422939697,
+            "cosine": 0.13087386841376122
+          }
+        ]
+      },
+      "ridge_llm_only": {
+        "n_rows": 5,
+        "rmse": 1.2226054055929407,
+        "rmse_sem": 0.13335317444929776,
+        "mae": 0.8417520520947857,
+        "mae_sem": 0.09650604030451589,
+        "pearson": 0.20621201774269587,
+        "pearson_sem": 0.06629572669054438,
+        "spearman": 0.20366328333412817,
+        "spearman_sem": 0.062196919257528106,
+        "cosine": 0.21019418426703798,
+        "cosine_sem": 0.06651627351505417,
+        "MRRMSE": 1.2226054055929407,
+        "per_row": [
+          {
+            "row_id": "public_test-43",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.5580934879990227,
+            "mae": 1.0884349885102098,
+            "pearson": 0.38384835987819393,
+            "spearman": 0.35669399408014035,
+            "cosine": 0.38436330469389823
+          },
+          {
+            "row_id": "public_test-260",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1691643779651097,
+            "mae": 0.8236704086195091,
+            "pearson": 0.05004113612640563,
+            "spearman": 0.031578787275032515,
+            "cosine": 0.030248031294673943
+          },
+          {
+            "row_id": "public_test-326",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.1548438982131044,
+            "mae": 0.7761723137161451,
+            "pearson": 0.15225063442957656,
+            "spearman": 0.18267986523521176,
+            "cosine": 0.1526287202666959
+          },
+          {
+            "row_id": "public_test-282",
+            "cell_type": "Myeloid cells",
+            "rmse": 1.441577961224755,
+            "mae": 0.9920819352299709,
+            "pearson": 0.34187235255270876,
+            "spearman": 0.3311432046476176,
+            "cosine": 0.34299127935190465
+          },
+          {
+            "row_id": "public_test-200",
+            "cell_type": "Myeloid cells",
+            "rmse": 0.7893473025627117,
+            "mae": 0.5284006143980929,
+            "pearson": 0.10304760572659438,
+            "spearman": 0.1162205654326387,
+            "cosine": 0.1407395857280171
+          }
+        ]
+      }
+    }
+  },
+  "reference_global_mean_all_public_test": {
+    "n_rows": 96,
+    "rmse": 0.9989732259413054,
+    "mae": 0.7045129896217261,
+    "pearson": 0.18372483665511638,
+    "spearman": 0.17035072511793659,
+    "cosine": 0.18916322884496536,
+    "MRRMSE": 0.9989732259413054
+  },
+  "comparisons": {
+    "ridge_full_vs_global_mean_pilot_MRRMSE_delta": -0.009995988346678253,
+    "ridge_full_vs_global_mean_full_MRRMSE_delta": 0.002049189032719223,
+    "ridge_full_vs_global_mean_pilot_pearson_delta": -0.016297013688987644,
+    "ridge_full_vs_prior_only_MRRMSE_delta": 0.0020939020037935574,
+    "ridge_full_vs_llm_only_MRRMSE_delta": 6.77960959731827e-05
+  }
+}

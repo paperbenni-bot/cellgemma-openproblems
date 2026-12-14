@@ -1,0 +1,200 @@
+"""Command-line entry point for the CellGemma x OpenProblems pilot."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+
+from cellgemma_openproblems import config
+from cellgemma_openproblems.bootstrap import run_bootstrap
+from cellgemma_openproblems.data import PreparedData, load_prepared, prepare_all
+from cellgemma_openproblems.decoder import run_decoder
+from cellgemma_openproblems.pilot import (
+    build_pilot_prompts,
+    read_pilot_rows,
+    select_pilot_rows,
+    write_pilot_rows,
+)
+from cellgemma_openproblems.signal import score_pilot
+from cellgemma_openproblems.stage1 import load_cache, run_stage1
+
+
+def _prepare(args: argparse.Namespace) -> PreparedData:
+    prepared = prepare_all()
+    rows = select_pilot_rows(prepared.obs, prepared.dose_map)
+    write_pilot_rows(rows)
+    build_pilot_prompts(prepared, rows)
+    print(
+        f"prepared {len(prepared.target_genes)} target genes, {len(prepared.vocab_genes)} vocab genes"
+    )
+    print(f"selected {len(rows)} pilot rows -> {config.PILOT_DIR / 'pilot_rows.csv'}")
+    return prepared
+
+
+def _load_rows() -> list:
+    path = config.PILOT_DIR / "pilot_rows.csv"
+    if not path.exists():
+        raise SystemExit("pilot rows missing; run `uv run cellgemma-pilot prepare` first")
+    return read_pilot_rows(path)
+
+
+def _generate(args: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    rows = _load_rows()
+    results = run_stage1(
+        prepared,
+        rows,
+        max_tokens=args.max_tokens,
+        limit=args.limit,
+    )
+    print(f"cached responses: {len(results)}/{len(rows)}")
+    if results:
+        mean_latency = sum(r.latency_s for r in results) / len(results)
+        mean_tokens = sum(r.completion_tokens for r in results) / len(results)
+        print(f"mean latency {mean_latency:.1f}s, mean completion tokens {mean_tokens:.1f}")
+
+
+def _score(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    rows = _load_rows()
+    results = list(load_cache(config.PILOT_DIR / "stage1_responses.jsonl").values())
+    if len(results) < len(rows):
+        raise SystemExit(f"only {len(results)}/{len(rows)} responses cached; run generate first")
+    summary = score_pilot(prepared, rows, results)
+    overall = summary["overall"]
+    keep = (
+        "n_rows",
+        "n_sign_observations",
+        "weighted_sign_concordance",
+        "weighted_constant_up_concordance",
+        "weighted_model_minus_constant_up",
+        "mean_abs_enrichment",
+        "mean_auroc_abs_threshold",
+        "mean_topk_enrichment",
+    )
+    print(
+        json.dumps(
+            {
+                "n_rows": overall["n_rows"],
+                "mean_genes_emitted": overall["mean_genes_emitted"],
+                **{view: {k: overall[view][k] for k in keep} for view in ("raw", "residual")},
+            },
+            indent=2,
+        )
+    )
+
+
+def _decoder(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    rows = _load_rows()
+    results = list(load_cache(config.PILOT_DIR / "stage1_responses.jsonl").values())
+    summary = run_decoder(prepared, rows, results)
+    for name, metrics in summary["models"].items():
+        print(
+            f"{name:20s} MRRMSE={metrics['MRRMSE']:.3f} MAE={metrics['mae']:.3f} "
+            f"Pearson={metrics['pearson']:.3f} Spearman={metrics['spearman']:.3f}"
+        )
+    print(
+        "reference full public test:", json.dumps(summary["reference_global_mean_all_public_test"])
+    )
+
+
+def _cost(_: argparse.Namespace) -> None:
+    results = list(load_cache(config.PILOT_DIR / "stage1_responses.jsonl").values())
+    if not results:
+        raise SystemExit("no cached responses; run generate first")
+    total_tokens = sum(r.completion_tokens for r in results)
+    total_latency = sum(r.latency_s for r in results)
+    tok_per_s = total_tokens / total_latency
+    total_rows = 298 + 96 + 151
+    estimates = {}
+    for n_tokens in (128, 256, 512):
+        seconds_per_row = n_tokens / tok_per_s
+        estimates[str(n_tokens)] = {
+            "seconds_per_row": seconds_per_row,
+            "hours_545_rows": seconds_per_row * total_rows / 3600.0,
+        }
+    payload = {
+        "measured_completion_tokens": total_tokens,
+        "measured_latency_s": total_latency,
+        "measured_tokens_per_s": tok_per_s,
+        "total_rows": total_rows,
+        "estimates": estimates,
+        "note": "linear token scaling; prompt prefill assumed cached/reused",
+    }
+    out = config.PILOT_DIR / "cost_estimate.json"
+    out.write_text(json.dumps(payload, indent=2) + "\n")
+    print(json.dumps(payload, indent=2))
+
+
+def _bootstrap(_: argparse.Namespace) -> None:
+    payload = run_bootstrap()
+    print(json.dumps(payload, indent=2))
+
+
+def _publish(_: argparse.Namespace) -> None:
+    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    rows_path = config.PILOT_DIR / "pilot_rows.csv"
+    shutil.copyfile(rows_path, config.REPORT_DIR / "pilot_rows.csv")
+
+    results = load_cache(config.PILOT_DIR / "stage1_responses.jsonl")
+    compact = []
+    for row_id in sorted(results):
+        r = results[row_id]
+        compact.append(
+            {
+                "row_id": r.row_id,
+                "row_index": r.row_index,
+                "split": r.split,
+                "cell_type": r.cell_type,
+                "sm_name": r.sm_name,
+                "prompt_tokens": r.prompt_tokens,
+                "completion_tokens": r.completion_tokens,
+                "latency_s": r.latency_s,
+                "finish_reason": r.finish_reason,
+                "response_text": r.response_text,
+            }
+        )
+    (config.REPORT_DIR / "stage1_responses.json").write_text(
+        json.dumps(compact, indent=2) + "\n", encoding="utf-8"
+    )
+    for name in (
+        "signal_metrics.json",
+        "decoder_metrics.json",
+        "cost_estimate.json",
+        "bootstrap.json",
+    ):
+        src = config.PILOT_DIR / name
+        if src.exists():
+            shutil.copyfile(src, config.REPORT_DIR / name)
+    print(f"published small reports to {config.REPORT_DIR}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="cellgemma-pilot")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_prepare = sub.add_parser("prepare", help="build controls/baseline and select pilot rows")
+    p_prepare.set_defaults(func=_prepare)
+    p_generate = sub.add_parser("generate", help="run sequential Stage-1 generation")
+    p_generate.add_argument("--max-tokens", type=int, default=config.MAX_NEW_TOKENS)
+    p_generate.add_argument("--limit", type=int, default=None)
+    p_generate.set_defaults(func=_generate)
+    p_score = sub.add_parser("score", help="score Stage-1 signal")
+    p_score.set_defaults(func=_score)
+    p_decoder = sub.add_parser("decoder", help="fit/evaluate the tiny ridge decoder")
+    p_decoder.set_defaults(func=_decoder)
+    p_cost = sub.add_parser("cost", help="estimate full-data generation cost")
+    p_cost.set_defaults(func=_cost)
+    p_bootstrap = sub.add_parser("bootstrap", help="row-level bootstrap confidence intervals")
+    p_bootstrap.set_defaults(func=_bootstrap)
+    p_publish = sub.add_parser("publish", help="copy small reports into reports/")
+    p_publish.set_defaults(func=_publish)
+
+    args = parser.parse_args(argv)
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
