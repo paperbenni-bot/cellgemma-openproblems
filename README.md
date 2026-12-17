@@ -4,12 +4,11 @@ Feasibility pilot for a custom **CellGemma Stage-2 decoder** on the
 [OpenProblems perturbation-prediction](https://openproblems.bio/) target
 `clipped_sign_log10_pval`.
 
-**Status: three pilots complete, all NO-GO for a full 545-row run.** The first
-pilot tested the original pseudobulk bridge; the second tested matched
-single-cell controls with replicates; the third added Bifrost-native
-`logit_bias` constraint to the 5,317 target genes. Constrained decoding fixed
-target-panel precision but not sign accuracy or decoder performance. See
-[`reports/pilot.md`](reports/pilot.md),
+**Status: three pilots plus the full 96-row sparse benchmark complete; all
+NO-GO.** CellGemma's raw sparse directional calls do not beat simple train-only
+marginals on the derived sparse benchmark. See
+[`reports/sparse_benchmark.md`](reports/sparse_benchmark.md) and the prior
+pilot reports [`reports/pilot.md`](reports/pilot.md),
 [`reports/bridge_pilot.md`](reports/bridge_pilot.md), and
 [`reports/bridge_constrained.md`](reports/bridge_constrained.md).
 
@@ -90,6 +89,24 @@ uv run cellgemma-pilot constrained-finalize
 
 Results: [`reports/bridge_constrained.md`](reports/bridge_constrained.md).
 
+## Full sparse-direction benchmark (all 96 public_test rows)
+
+The full derived benchmark is pre-registered in
+[`reports/sparse_benchmark_spec.md`](reports/sparse_benchmark_spec.md) and
+scored at a fixed 32-up/32-down budget with resumable sequential generation:
+
+```bash
+uv run cellgemma-pilot sparse-prepare
+uv run cellgemma-pilot sparse-generate                 # 576 requests, resumable
+uv run cellgemma-pilot sparse-preliminary
+uv run cellgemma-pilot sparse-score
+uv run cellgemma-pilot sparse-generate --methods constrained_C --reps 1 --max-tokens 512
+uv run cellgemma-pilot sparse-score-512                # optional ablation
+```
+
+Headline: constrained CellGemma P@64 0.0929 vs combined train-only prior
+0.4043; `is_de` residual sign 0.4708 vs 0.9442. Verdict: NO-GO.
+
 ## Layout
 
 ```
@@ -105,8 +122,10 @@ src/cellgemma_openproblems/
   bridge_signal.py  replicate-aware signal and bootstrap metrics
   bridge_decoder.py tiny decoder re-check on the best variant
   constrained.py target-gene token bias, constrained generation and criteria
+  sparse_benchmark.py public_test selection, prompts, resumable generation
+  sparse_eval.py fixed-k sparse metrics, baselines, bootstrap, scoring
   cli.py        `cellgemma-pilot` entry point
-tests/          18 unit tests; no network or large data required
+tests/          21 unit tests; no network or large data required
 reports/        committed small results (pilot rows, responses, metrics)
 artifacts/      local only (ignored): prepared arrays, full caches
 ```

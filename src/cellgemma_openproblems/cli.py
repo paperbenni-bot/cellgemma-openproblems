@@ -39,6 +39,18 @@ from cellgemma_openproblems.pilot import (
     write_pilot_rows,
 )
 from cellgemma_openproblems.signal import score_pilot
+from cellgemma_openproblems.sparse_benchmark import build_prompts as build_sparse_prompts
+from cellgemma_openproblems.sparse_benchmark import read_rows as read_sparse_rows
+from cellgemma_openproblems.sparse_benchmark import (
+    run_sparse_generation,
+    select_public_rows_with_dose,
+)
+from cellgemma_openproblems.sparse_benchmark import write_rows as write_sparse_rows
+from cellgemma_openproblems.sparse_eval import (
+    load_existing_preliminary,
+    run_ablation_512_scoring,
+    run_full_scoring,
+)
 from cellgemma_openproblems.stage1 import load_cache, run_stage1
 
 
@@ -335,6 +347,85 @@ def _constrained_finalize(args: argparse.Namespace) -> None:
     print(json.dumps({"verdict": payload["verdict"], "criteria": payload["criteria"]}, indent=2))
 
 
+def _sparse_prepare(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    controls = load_controls()
+    rows = select_public_rows_with_dose(prepared.obs, prepared.dose_map)
+    write_sparse_rows(rows)
+    build_sparse_prompts(prepared, controls, rows)
+    print(f"selected {len(rows)} public_test rows -> {config.SPARSE_DIR / 'rows.csv'}")
+    print(f"prompts -> {config.SPARSE_DIR / 'prompts.jsonl'}")
+
+
+def _sparse_generate(args: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    controls = load_controls()
+    rows = read_sparse_rows()
+    counts = run_sparse_generation(
+        prepared,
+        controls,
+        rows,
+        methods=tuple(args.methods),
+        reps=args.reps,
+        max_tokens=args.max_tokens,
+        limit=args.limit,
+    )
+    print(f"cached counts: {counts}")
+
+
+def _sparse_preliminary(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    preliminary = load_existing_preliminary(prepared)
+    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    (config.REPORT_DIR / "sparse_benchmark_preliminary.json").write_text(
+        json.dumps(preliminary, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(preliminary, indent=2))
+
+
+def _sparse_score_512(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    compact = run_ablation_512_scoring(prepared)
+    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(
+        config.SPARSE_DIR / "metrics_512_compact.json",
+        config.REPORT_DIR / "sparse_benchmark_512_metrics.json",
+    )
+    summary = compact["models"]["constrained_C_512"]
+    print(
+        f"512 ablation: P@64={summary['precision_64']['mean']:.4f} "
+        f"F1@64={summary['f1_64']['mean']:.4f} "
+        f"is_de_sign={summary['sign_concordance_is_de_residual']['mean']:.4f}"
+    )
+
+
+def _sparse_score(_: argparse.Namespace) -> None:
+    prepared = load_prepared()
+    compact = run_full_scoring(prepared)
+    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(
+        config.SPARSE_DIR / "metrics_compact.json",
+        config.REPORT_DIR / "sparse_benchmark_metrics.json",
+    )
+    shutil.copyfile(
+        config.SPARSE_DIR / "by_compound.csv",
+        config.REPORT_DIR / "sparse_benchmark_by_compound.csv",
+    )
+    shutil.copyfile(config.SPARSE_DIR / "rows.csv", config.REPORT_DIR / "sparse_benchmark_rows.csv")
+    for family in ("models", "baselines"):
+        print(f"=== {family}")
+        for name, summary in compact[family].items():
+            p = summary.get("precision_64", {}).get("mean")
+            r = summary.get("recall_64", {}).get("mean")
+            f = summary.get("f1_64", {}).get("mean")
+            s = summary.get("sign_concordance_is_de_residual", {}).get("mean")
+
+            def fmt(x: float | None) -> str:
+                return "n/a" if x is None else f"{x:.4f}"
+
+            print(f"{name:28s} P@64={fmt(p)} R@64={fmt(r)} F1@64={fmt(f)} is_de_sign={fmt(s)}")
+
+
 def _bootstrap(_: argparse.Namespace) -> None:
     payload = run_bootstrap()
     print(json.dumps(payload, indent=2))
@@ -450,7 +541,38 @@ def main(argv: list[str] | None = None) -> None:
     )
     p_constrained_finalize.set_defaults(func=_constrained_finalize)
 
-    p_bootstrap = sub.add_parser("bootstrap", help="row-level bootstrap confidence intervals")
+    p_sparse_prepare = sub.add_parser(
+        "sparse-prepare", help="select 96 public_test rows and build sparse benchmark prompts"
+    )
+    p_sparse_prepare.set_defaults(func=_sparse_prepare)
+    p_sparse_generate = sub.add_parser(
+        "sparse-generate", help="run resumable sequential sparse benchmark generation"
+    )
+    p_sparse_generate.add_argument(
+        "--methods",
+        nargs="+",
+        choices=["unconstrained_C", "constrained_C"],
+        default=list(config.SPARSE_METHODS),
+    )
+    p_sparse_generate.add_argument("--reps", type=int, default=config.SPARSE_REPS)
+    p_sparse_generate.add_argument("--max-tokens", type=int, default=config.MAX_NEW_TOKENS)
+    p_sparse_generate.add_argument("--limit", type=int, default=None)
+    p_sparse_generate.set_defaults(func=_sparse_generate)
+
+    p_sparse_preliminary = sub.add_parser(
+        "sparse-preliminary", help="rescore existing pilots with sparse benchmark metrics"
+    )
+    p_sparse_preliminary.set_defaults(func=_sparse_preliminary)
+    p_sparse_score = sub.add_parser(
+        "sparse-score", help="score full sparse benchmark and baselines"
+    )
+    p_sparse_score.set_defaults(func=_sparse_score)
+    p_sparse_score_512 = sub.add_parser(
+        "sparse-score-512", help="score optional 512-token single-replicate ablation"
+    )
+    p_sparse_score_512.set_defaults(func=_sparse_score_512)
+
+    p_bootstrap = sub.add_parser("bootstrap", help="row-level confidence intervals")
     p_bootstrap.set_defaults(func=_bootstrap)
     p_publish = sub.add_parser("publish", help="copy small reports into reports/")
     p_publish.set_defaults(func=_publish)

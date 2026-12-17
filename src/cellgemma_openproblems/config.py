@@ -66,6 +66,12 @@ PREPARED_DIR = ARTIFACT_DIR / "prepared"
 PILOT_DIR = ARTIFACT_DIR / "pilot"
 BRIDGE_DIR = ARTIFACT_DIR / "bridge"
 CONSTRAINED_DIR = ARTIFACT_DIR / "constrained"
+SPARSE_DIR = ARTIFACT_DIR / "sparse_benchmark"
+SPARSE_K_PER_SIGN = 32
+SPARSE_K_TOTAL = 64
+SPARSE_REPS = 3
+SPARSE_METHODS: tuple[str, ...] = ("unconstrained_C", "constrained_C")
+SPARSE_BOOTSTRAP_DRAWS = 5000
 
 # Bifrost only forwards llama.cpp-native fields (grammar, logit_bias, ...)
 # when this header is present.

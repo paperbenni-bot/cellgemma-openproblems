@@ -27,6 +27,15 @@ Bifrost only forwards llama.cpp-native fields (`grammar`, `logit_bias`, ...)
 when the request includes `x-bf-passthrough-extra-params: true`. Both clients
 send this header by default; do not remove it.
 
+## Full sparse benchmark
+
+The public_test-only sparse benchmark is pre-registered in
+`reports/sparse_benchmark_spec.md`. Do not change the prior, budget (32 per sign
+/ 64 total), or metric definitions after seeing results. The full core run uses
+576 sequential requests (96 public rows × 2 methods × 3 reps) plus an optional
+512-token constrained ablation (96 requests). Verdict is NO-GO: CellGemma loses
+to all non-abstaining train-only baselines.
+
 ## Bridge-fix pilot
 
 The second pilot uses matched single-cell controls and replicates. Its
